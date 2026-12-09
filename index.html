@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSE Stock Watch — শেয়ার বাজার</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Bengali", sans-serif; font-size: 19px; line-height: 1.55; color: #1a1a1a; background: #f4f6f8; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 48px; }
+  header { background: #0b3d2e; color: #fff; border-radius: 16px; padding: 22px 20px; }
+  header h1 { margin: 0; font-size: 30px; line-height: 1.25; }
+  header p { margin: 8px 0 0; font-size: 18px; color: #d7efe4; }
+  .updated { margin-top: 12px; display: inline-block; background: #ffffff22; border: 1px solid #ffffff55; border-radius: 999px; padding: 6px 14px; font-size: 17px; }
+  .card { background: #fff; border-radius: 16px; padding: 20px; margin-top: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .card h2 { margin: 0 0 6px; font-size: 23px; }
+  .muted { color: #555; font-size: 17px; }
+  .big { font-size: 34px; font-weight: 800; line-height: 1.2; }
+  .up { color: #177245; font-weight: 700; }
+  .down { color: #c0392b; font-weight: 700; }
+  .flat { color: #555; font-weight: 700; }
+  .pill { display: inline-block; border-radius: 999px; padding: 4px 12px; font-size: 16px; font-weight: 700; }
+  .pill.up { background: #e3f4e9; color: #177245; }
+  .pill.down { background: #fdecea; color: #c0392b; }
+  .pill.flat { background: #eef0f2; color: #555; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .bar-row .lbl { width: 86px; flex: none; font-size: 17px; color: #444; }
+  .bar-track { flex: 1; height: 16px; background: #eef0f2; border-radius: 8px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 8px; }
+  .bar-fill.up { background: #1e8e3e; }
+  .bar-fill.down { background: #d93025; }
+  .bar-val { width: 76px; flex: none; text-align: right; font-size: 17px; font-weight: 700; }
+  .stock-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .stock-head h2 { font-size: 24px; }
+  .range { background: #f4f6f8; border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: 18px; }
+  .range b { font-size: 19px; }
+  .note { margin-top: 12px; font-size: 18px; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .plan { background: #f4f6f8; border-radius: 12px; padding: 14px; }
+  .plan .big { font-size: 30px; }
+  .warn { background: #fff8e1; border: 2px solid #f2c94c; }
+  .warn h2 { color: #7a5b00; }
+  .howto ol { margin: 8px 0 0; padding-left: 24px; }
+  .howto li { margin-top: 6px; }
+  footer { margin-top: 20px; color: #666; font-size: 16px; text-align: center; }
+  .loading { text-align: center; padding: 40px 0; font-size: 20px; color: #555; }
+  @media (max-width: 560px) {
+    body { font-size: 18px; }
+    header h1 { font-size: 26px; }
+    .plans { grid-template-columns: 1fr; }
+    .bar-row .lbl { width: 76px; }
+    .bar-val { width: 70px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>DSE Stock Watch<br>শেয়ার বাজার — সহজ আপডেট</h1>
+    <p>Simple daily prices for 6 stocks. No difficult words.<br>৬টি শেয়ারের সহজ দৈনিক আপডেট।</p>
+    <span class="updated" id="updated">Loading…</span>
+  </header>
+
+  <div id="app"><div class="loading">Loading today's prices…<br>আজকের দাম আসছে…</div></div>
+
+  <div class="card warn">
+    <h2>⚠️ Please read — দয়া করে পড়ুন</h2>
+    <p style="margin:8px 0 0;">The “what may happen next” prices are <b>guesses from past prices, not a promise</b>. Prices can go outside this range. Never invest money you need soon.</p>
+    <p style="margin:8px 0 0;">“আগামীতে কী হতে পারে” — এগুলো <b>অনুমান, প্রতিশ্রুতি নয়</b>। দাম এর বাইরেও যেতে পারে। যে টাকা শীঘ্রই দরকার, তা শেয়ারে লাগাবেন না।</p>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+function tk(n) { return '৳' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function pc(v) { var s = (v > 0 ? '+' : '') + v.toFixed(2) + '%'; return s; }
+function cls(v) { return v > 0 ? 'up' : (v < 0 ? 'down' : 'flat'); }
+function word(v) { return v > 0 ? '▲ Up / বেড়েছে' : (v < 0 ? '▼ Down / কমেছে' : '— Same / একই'); }
+
+function bar(label, value) {
+  var w = Math.min(100, Math.abs(value) / 12 * 100);
+  if (w < 3 && value !== 0) w = 3;
+  return '<div class="bar-row"><span class="lbl">' + label + '</span>' +
+    '<div class="bar-track"><div class="bar-fill ' + cls(value) + '" style="width:' + w + '%"></div></div>' +
+    '<span class="bar-val ' + cls(value) + '">' + pc(value) + '</span></div>';
+}
+
+function render(d) {
+  document.getElementById('updated').textContent = 'Last updated / সর্বশেষ আপডেট: ' + d.meta.lastUpdated;
+  var m = d.market;
+  var html = '';
+
+  html += '<div class="card"><h2>📈 The whole market — পুরো বাজার</h2>' +
+    '<div class="big">DSEX: ' + m.close.toLocaleString('en-IN') + '</div>' +
+    '<p style="margin:6px 0;">' + m.plain + '</p>' +
+    '<p class="muted" style="margin:0;">Last 7 days: <b class="' + cls(m.week) + '">' + pc(m.week) + '</b> &nbsp;·&nbsp; Last 1 month: <b class="' + cls(m.month) + '">' + pc(m.month) + '</b> &nbsp;·&nbsp; Last 3 months: <b class="' + cls(m.quarter) + '">' + pc(m.quarter) + '</b> &nbsp;·&nbsp; Last 1 year: <b class="' + cls(m.year) + '">' + pc(m.year) + '</b><br>(Index close: ' + m.closeDate + ')</p></div>';
+
+  html += '<div class="card howto"><h2>📖 How to read this page</h2><ol>' +
+    '<li><b>Green</b> means the price went up. <b>Red</b> means it went down.</li>' +
+    '<li>The bars show how much the price changed in the <b>last 7 days, 1 month and 3 months</b>.</li>' +
+    '<li>“Next 1 month” and “Next 3 months” show where the price <b>may</b> go — low, usual and high.</li>' +
+    '<li>সবুজ মানে দাম বেড়েছে, লাল মানে কমেছে। বারগুলো গত ৭ দিন, ১ মাস ও ৩ মাসের পরিবর্তন দেখায়।</li>' +
+    '</ol></div>';
+
+  d.stocks.forEach(function(s) {
+    html += '<div class="card"><div class="stock-head"><h2>' + s.name + ' <span class="muted">(' + s.ticker + ')</span><br><span style="font-size:19px;font-weight:400;">' + s.nameBn + ' · ' + s.sector + '</span></h2>' +
+      '<div style="text-align:right;"><div class="big">' + tk(s.price) + '</div>' +
+      '<div class="' + cls(s.dayChange) + '">' + word(s.dayChange) + ' ' + pc(s.dayChange) + ' today</div></div></div>' +
+      '<div style="margin-top:6px;"><span class="pill ' + (s.trend === 'Up' ? 'up' : (s.trend === 'Down' ? 'down' : 'flat')) + '">Trend: ' + s.trend + ' / ' + s.trendBn + '</span></div>' +
+      bar('7 days', s.week) + bar('1 month', s.month) + bar('3 months', s.quarter) +
+      '<div class="range"><b>Next 1 month — আগামী ১ মাস:</b><br>Low / কম: ' + tk(s.next1m.low) + ' &nbsp;·&nbsp; Usual / সাধারণ: ' + tk(s.next1m.usual) + ' &nbsp;·&nbsp; High / বেশি: ' + tk(s.next1m.high) + '</div>' +
+      '<div class="range"><b>Next 3 months — আগামী ৩ মাস:</b><br>Low / কম: ' + tk(s.next3m.low) + ' &nbsp;·&nbsp; Usual / সাধারণ: ' + tk(s.next3m.usual) + ' &nbsp;·&nbsp; High / বেশি: ' + tk(s.next3m.high) + '</div>' +
+      '<p class="note">' + s.note + '<br><span class="muted">' + s.noteBn + '</span></p></div>';
+  });
+
+  html += '<div class="card"><h2>💰 My two plans — আমার দুটি প্ল্যান</h2>';
+  d.plans.forEach(function(p) {
+    html += '<div class="plan" style="margin-top:10px;"><b>' + p.name + '</b><br><span class="muted">' + p.nameBn + ' · ' + p.detail + '</span><br><span class="big">' + tk(p.value) + '</span><span class="muted"> today</span></div>';
+  });
+  html += '<p class="muted" style="margin:12px 0 0;">Plan A: 100 BRAC Bank + 50 Beximco Pharma + 200 Jamuna Bank.<br>Plan B: 60 Beximco Pharma + 40 Grameenphone.</p></div>';
+
+  document.getElementById('app').innerHTML = html;
+  document.getElementById('footer').textContent = 'Data: Dhaka Stock Exchange prices via AnalystBro. ' + d.meta.note;
+}
+
+fetch('data.json')
+  .then(function(r) { if (!r.ok) throw new Error('no data'); return r.json(); })
+  .then(render)
+  .catch(function() {
+    document.getElementById('app').innerHTML = '<div class="card"><p>Could not load today\u2019s prices. Please refresh the page.<br>আজকের দাম লোড হয়নি। পেজটি রিফ্রেশ করুন।</p></div>';
+  });
+</script>
+</body>
+</html>
