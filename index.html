@@ -729,6 +729,7 @@
   table.watchlist-tbl th.num-col,
   table.watchlist-tbl td.num-col {
     text-align: right;
+    white-space: nowrap;
   }
 
   table.watchlist-tbl td {
@@ -1014,6 +1015,10 @@ function bar(label, value) {
     '<span class="bar-val ' + cls(value) + '">' + pc(value) + '</span></div>';
 }
 
+function dirIcon(v) {
+  return v > 0 ? '▲ ' : (v < 0 ? '▼ ' : '— ');
+}
+
 function escHtml(v) {
   return String(v == null ? '' : v)
     .replace(/&/g, '&amp;')
@@ -1104,10 +1109,10 @@ function render(d) {
     '</div>' +
     '<p class="market-plain">' + escHtml(m.plain) + '</p>' +
     '<div class="market-stats">' +
-      '<div class="stat-tile"><span class="stat-lbl">7 Days</span><span class="stat-val ' + cls(m.week) + '">' + pc(m.week) + '</span></div>' +
-      '<div class="stat-tile"><span class="stat-lbl">1 Month</span><span class="stat-val ' + cls(m.month) + '">' + pc(m.month) + '</span></div>' +
-      '<div class="stat-tile"><span class="stat-lbl">3 Months</span><span class="stat-val ' + cls(m.quarter) + '">' + pc(m.quarter) + '</span></div>' +
-      '<div class="stat-tile"><span class="stat-lbl">1 Year</span><span class="stat-val ' + cls(m.year) + '">' + pc(m.year) + '</span></div>' +
+      '<div class="stat-tile"><span class="stat-lbl">7 Days</span><span class="stat-val ' + cls(m.week) + '">' + dirIcon(m.week) + pc(m.week) + '</span></div>' +
+      '<div class="stat-tile"><span class="stat-lbl">1 Month</span><span class="stat-val ' + cls(m.month) + '">' + dirIcon(m.month) + pc(m.month) + '</span></div>' +
+      '<div class="stat-tile"><span class="stat-lbl">3 Months</span><span class="stat-val ' + cls(m.quarter) + '">' + dirIcon(m.quarter) + pc(m.quarter) + '</span></div>' +
+      '<div class="stat-tile"><span class="stat-lbl">1 Year</span><span class="stat-val ' + cls(m.year) + '">' + dirIcon(m.year) + pc(m.year) + '</span></div>' +
     '</div>' +
   '</section>';
 
@@ -1164,6 +1169,7 @@ function render(d) {
 
     d.stocks.forEach(function(s) {
       var trendCls = s.trend === 'Up' ? 'up' : (s.trend === 'Down' ? 'down' : 'flat');
+      var trendIcon = s.trend === 'Up' ? '▲ ' : (s.trend === 'Down' ? '▼ ' : '● ');
       html += '<article class="card stock-card" data-trend="' + escHtml(s.trend) + '" data-sector="' + escHtml(s.sector) + '">' +
         '<div class="stock-head">' +
           '<div class="stock-title-wrap">' +
@@ -1180,8 +1186,8 @@ function render(d) {
           '</div>' +
         '</div>' +
         '<div class="key-strip">' +
-          '<div class="key-cell"><span class="key-lbl">Trend</span><span class="key-val ' + trendCls + '">' + escHtml(s.trend) + ' · <span lang="bn">' + escHtml(s.trendBn) + '</span></span></div>' +
-          '<div class="key-cell"><span class="key-lbl">1Y Change</span><span class="key-val ' + (typeof s.year === 'number' ? cls(s.year) : '') + '">' + (typeof s.year === 'number' ? pc(s.year) : '—') + '</span></div>' +
+          '<div class="key-cell"><span class="key-lbl">Trend</span><span class="key-val ' + trendCls + '">' + trendIcon + escHtml(s.trend) + ' · <span lang="bn">' + escHtml(s.trendBn) + '</span></span></div>' +
+          '<div class="key-cell"><span class="key-lbl">1Y Change</span><span class="key-val ' + (typeof s.year === 'number' ? cls(s.year) : '') + '">' + (typeof s.year === 'number' ? dirIcon(s.year) + pc(s.year) : '—') + '</span></div>' +
           '<div class="key-cell"><span class="key-lbl">Support</span><span class="key-val">' + (typeof s.support === 'number' ? tk(s.support) : tk(s.next1m.low)) + '</span></div>' +
           '<div class="key-cell"><span class="key-lbl">Resistance</span><span class="key-val">' + (typeof s.resistance === 'number' ? tk(s.resistance) : tk(s.next1m.high)) + '</span></div>' +
         '</div>' +
@@ -1199,12 +1205,12 @@ function render(d) {
       tableRows += '<tr data-trend="' + escHtml(s.trend) + '" data-sector="' + escHtml(s.sector) + '">' +
         '<td><strong>' + escHtml(s.ticker) + '</strong> · ' + escHtml(s.name) + '<span class="tbl-sub"><span lang="bn">' + escHtml(s.nameBn) + '</span> · ' + escHtml(s.sector) + '</span></td>' +
         '<td class="num-col"><strong>' + tk(s.price) + '</strong></td>' +
-        '<td class="num-col ' + cls(s.dayChange) + '">' + pc(s.dayChange) + '</td>' +
-        '<td><span class="pill ' + trendCls + '">' + escHtml(s.trend) + '</span></td>' +
-        '<td class="num-col ' + cls(s.week) + '">' + pc(s.week) + '</td>' +
-        '<td class="num-col ' + cls(s.month) + '">' + pc(s.month) + '</td>' +
-        '<td class="num-col ' + cls(s.quarter) + '">' + pc(s.quarter) + '</td>' +
-        '<td class="num-col ' + (typeof s.year === 'number' ? cls(s.year) : '') + '">' + (typeof s.year === 'number' ? pc(s.year) : '—') + '</td>' +
+        '<td class="num-col"><span class="pill ' + cls(s.dayChange) + '">' + dirIcon(s.dayChange) + pc(s.dayChange) + '</span></td>' +
+        '<td><span class="pill ' + trendCls + '">' + trendIcon + escHtml(s.trend) + '</span></td>' +
+        '<td class="num-col ' + cls(s.week) + '">' + dirIcon(s.week) + pc(s.week) + '</td>' +
+        '<td class="num-col ' + cls(s.month) + '">' + dirIcon(s.month) + pc(s.month) + '</td>' +
+        '<td class="num-col ' + cls(s.quarter) + '">' + dirIcon(s.quarter) + pc(s.quarter) + '</td>' +
+        '<td class="num-col ' + (typeof s.year === 'number' ? cls(s.year) : '') + '">' + (typeof s.year === 'number' ? dirIcon(s.year) + pc(s.year) : '—') + '</td>' +
         '<td class="num-col">' + tk(s.next1m.low) + ' – ' + tk(s.next1m.high) + '</td>' +
       '</tr>';
     });
