@@ -35,9 +35,6 @@
   .range { background: #f4f6f8; border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: 18px; }
   .range b { font-size: 19px; }
   .note { margin-top: 12px; font-size: 18px; }
-  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-  .plan { background: #f4f6f8; border-radius: 12px; padding: 14px; }
-  .plan .big { font-size: 30px; }
   .warn { background: #fff8e1; border: 2px solid #f2c94c; }
   .warn h2 { color: #7a5b00; }
   .howto ol { margin: 8px 0 0; padding-left: 24px; }
@@ -47,7 +44,6 @@
   @media (max-width: 560px) {
     body { font-size: 18px; }
     header h1 { font-size: 26px; }
-    .plans { grid-template-columns: 1fr; }
     .bar-row .lbl { width: 76px; }
     .bar-val { width: 70px; }
   }
@@ -64,9 +60,8 @@
   <div id="app"><div class="loading">Loading today's prices…<br>আজকের দাম আসছে…</div></div>
 
   <div class="card warn">
-    <h2>⚠️ Please read — দয়া করে পড়ুন</h2>
+    <h2>⚠️ Please read</h2>
     <p style="margin:8px 0 0;">The “what may happen next” prices are <b>guesses from past prices, not a promise</b>. Prices can go outside this range. Never invest money you need soon.</p>
-    <p style="margin:8px 0 0;">“আগামীতে কী হতে পারে” — এগুলো <b>অনুমান, প্রতিশ্রুতি নয়</b>। দাম এর বাইরেও যেতে পারে। যে টাকা শীঘ্রই দরকার, তা শেয়ারে লাগাবেন না।</p>
   </div>
 
   <footer id="footer"></footer>
@@ -113,12 +108,6 @@ function render(d) {
       '<div class="range"><b>Next 3 months — আগামী ৩ মাস:</b><br>Low / কম: ' + tk(s.next3m.low) + ' &nbsp;·&nbsp; Usual / সাধারণ: ' + tk(s.next3m.usual) + ' &nbsp;·&nbsp; High / বেশি: ' + tk(s.next3m.high) + '</div>' +
       '<p class="note">' + s.note + '<br><span class="muted">' + s.noteBn + '</span></p></div>';
   });
-
-  html += '<div class="card"><h2>💰 My two plans — আমার দুটি প্ল্যান</h2>';
-  d.plans.forEach(function(p) {
-    html += '<div class="plan" style="margin-top:10px;"><b>' + p.name + '</b><br><span class="muted">' + p.nameBn + ' · ' + p.detail + '</span><br><span class="big">' + tk(p.value) + '</span><span class="muted"> today</span></div>';
-  });
-  html += '<p class="muted" style="margin:12px 0 0;">Plan A: 100 BRAC Bank + 50 Beximco Pharma + 200 Jamuna Bank.<br>Plan B: 60 Beximco Pharma + 40 Grameenphone.</p></div>';
 
   document.getElementById('app').innerHTML = html;
   document.getElementById('footer').textContent = 'Data: Dhaka Stock Exchange prices via AnalystBro. ' + d.meta.note;

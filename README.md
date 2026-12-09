@@ -20,7 +20,7 @@ Simple daily stock update for 6 Dhaka Stock Exchange stocks, made for everyone �
 - Today's closing price and whether it went up or down
 - How the price changed in the **last 7 days, 1 month and 3 months** (bars)
 - **Next 1 month / next 3 months**: a low–usual–high price range for each stock, worked out from its support and resistance levels (the prices where it has turned before)
-- The DSEX index and the two investment plans (Plan A balanced, Plan B Shariah-leaning) with their daily value
+- The DSEX index with its daily value
 
 ## How it works
 
