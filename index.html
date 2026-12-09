@@ -600,8 +600,40 @@
   .planner-controls {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 14px;
     margin-top: 18px;
+  }
+
+  .planner-count-box {
+    margin-top: 14px;
+  }
+
+  .count-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .count-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-tint);
+    color: var(--text-body);
+    border-radius: 999px;
+    min-height: 44px;
+    min-width: 48px;
+    padding: 6px 15px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .count-btn[aria-pressed="true"] {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
   }
 
   .field-lbl {
@@ -1068,7 +1100,8 @@ var STORAGE_KEYS = {
   lang: 'dse_lang',
   removed: 'dse_removed_core',
   custom: 'dse_custom_stocks',
-  budget: 'dse_invest_budget'
+  budget: 'dse_invest_budget',
+  count: 'dse_stock_count'
 };
 
 var state = {
@@ -1079,6 +1112,7 @@ var state = {
   activeSector: 'all',
   activeView: 'cards',
   budgetInput: '50000',
+  stockCount: 3,
   manageOpen: false,
   formFeedback: null
 };
@@ -1214,6 +1248,11 @@ function loadSavedState() {
   if (typeof savedBudget === 'string' && savedBudget.trim()) {
     state.budgetInput = savedBudget;
   }
+
+  var savedCount = Number(readStorage(STORAGE_KEYS.count, '3'));
+  if (Number.isInteger(savedCount) && savedCount >= 1 && savedCount <= 12) {
+    state.stockCount = savedCount;
+  }
 }
 
 /* =========================================================
@@ -1296,10 +1335,13 @@ var I18N = {
     tbl1y: '1Y',
     tblNext1m: 'Next 1M Range',
     plannerTitle: 'What to Buy Today',
-    plannerSub: 'Enter how much Taka you want to invest. Our daily formula checks trend, price safety, and 3-month upside to suggest whole shares.',
+    plannerSub: 'Enter your budget and choose how many stocks to buy. Our daily score picks the top stocks and calculates exact whole shares.',
     budgetLabel: 'How much money do you want to invest? (৳)',
     budgetPlaceholder: '50000',
+    countLabel: 'How many stocks to buy?',
     sumLine: 'With {budget}, you can invest <b>{invested}</b> across <b>{count}</b> stocks (<b>{leftover}</b> left over).',
+    sumLineSingle: 'With {budget}, you can invest <b>{invested}</b> in <b>1</b> stock (<b>{leftover}</b> left over).',
+    msgPartialBuy: 'Note: {buyCount} stock(s) scored as a clear Buy today. Added the next highest-scoring option(s) to complete your {target}-stock plan.',
     sumLine3m: 'Estimated 3-month usual value: <b>{val}</b> ({pct}).',
     tierStrongBuy: 'Strong Buy',
     tierBuy: 'Buy',
@@ -1408,10 +1450,13 @@ var I18N = {
     tbl1y: '১ বছর',
     tblNext1m: 'আগামী ১ মাসের রেঞ্জ',
     plannerTitle: 'আজ কোন শেয়ার কিনবেন',
-    plannerSub: 'আপনি কত টাকা বিনিয়োগ করতে চান তা লিখুন। আমাদের দৈনিক অ্যালগরিদম দামের ধারা ও নিরাপত্তা যাচাই করে কয়টি করে শেয়ার কেনা যায় তা বলে দেবে।',
+    plannerSub: 'আপনার বাজেট লিখুন এবং কয়টি শেয়ার কিনতে চান তা বেছে নিন। আমাদের দৈনিক স্কোর অনুযায়ী সেরা শেয়ার ও সংখ্যা এখানে দেখাবে।',
     budgetLabel: 'আপনি কত টাকা বিনিয়োগ করতে চান? (৳)',
     budgetPlaceholder: '50000',
+    countLabel: 'কয়টি শেয়ার কিনতে চান?',
     sumLine: '{budget} বাজেটে <b>{count}টি</b> শেয়ারে মোট <b>{invested}</b> বিনিয়োগ করা যায় (হাতে থাকবে <b>{leftover}</b>)।',
+    sumLineSingle: '{budget} বাজেটে <b>১টি</b> শেয়ারে মোট <b>{invested}</b> বিনিয়োগ করা যায় (হাতে থাকবে <b>{leftover}</b>)।',
+    msgPartialBuy: 'দ্রষ্টব্য: আজ {buyCount}টি শেয়ার সরাসরি কেনার স্কোরে পৌঁছেছে। আপনার {target}টি শেয়ারের চাহিদা পূরণ করতে পরবর্তী সেরা স্কোরের শেয়ারগুলো যুক্ত করা হয়েছে।',
     sumLine3m: '৩ মাসে আনুমানিক সাধারণ মূল্য: <b>{val}</b> ({pct})।',
     tierStrongBuy: 'ভালো কেনার সুযোগ',
     tierBuy: 'কেনা যায়',
@@ -1673,7 +1718,7 @@ function scoreStock(s, market) {
   };
 }
 
-function allocateBudget(scoredList, budget) {
+function allocateBudget(scoredList, budget, desiredCount) {
   if (!scoredList || scoredList.length === 0) {
     return { status: 'no_stocks', allocations: [], totalInvested: 0, remainingCash: 0, exp1m: 0, exp3m: 0 };
   }
@@ -1684,33 +1729,30 @@ function allocateBudget(scoredList, budget) {
     return { status: 'budget_too_large', allocations: [], totalInvested: 0, remainingCash: 0, exp1m: 0, exp3m: 0 };
   }
 
-  var sorted = scoredList.slice().sort(function(a, b) {
+  var sorted = scoredList.slice().filter(function(item) {
+    return item.stock && Number(item.stock.price) > 0;
+  }).sort(function(a, b) {
     if (b.score !== a.score) return b.score - a.score;
     return b.up3mU - a.up3mU;
   });
 
-  var buyPool = sorted.filter(function(item) {
-    return (item.tier === 'strong_buy' || item.tier === 'buy') && item.stock.price > 0;
-  });
-
-  var status = 'ok';
-  var candidates = buyPool;
-  if (candidates.length === 0) {
-    candidates = sorted.filter(function(item) {
-      return item.tier === 'hold' && item.stock.trend !== 'Down' && item.stock.price > 0;
-    }).slice(0, 2);
-    if (candidates.length === 0) {
-      return { status: 'all_avoid', allocations: [], totalInvested: 0, remainingCash: budget, exp1m: 0, exp3m: 0 };
-    }
-    status = 'fallback_watch';
+  if (sorted.length === 0) {
+    return { status: 'no_stocks', allocations: [], totalInvested: 0, remainingCash: 0, exp1m: 0, exp3m: 0 };
   }
 
-  var minPrice = Math.min.apply(null, candidates.map(function(c) { return c.stock.price; }));
+  var minPrice = Math.min.apply(null, sorted.map(function(c) { return c.stock.price; }));
   if (budget < minPrice) {
     return { status: 'budget_too_small', minPrice: minPrice, allocations: [], totalInvested: 0, remainingCash: budget, exp1m: 0, exp3m: 0 };
   }
 
-  candidates = candidates.filter(function(c) { return c.stock.price <= budget; });
+  var targetCount = Number.isInteger(desiredCount) && desiredCount >= 1 ? desiredCount : (state.stockCount || 3);
+  var affordable = sorted.filter(function(c) { return c.stock.price <= budget; });
+  var candidates = affordable.slice(0, Math.min(targetCount, affordable.length));
+
+  var buyCount = candidates.filter(function(c) { return c.tier === 'strong_buy' || c.tier === 'buy'; }).length;
+  var extraCount = candidates.length - buyCount;
+  var status = buyCount === 0 ? 'fallback_watch' : (extraCount > 0 ? 'partial_buy' : 'ok');
+
   var n = candidates.length;
   var sectorCounts = {};
   candidates.forEach(function(c) {
@@ -1720,12 +1762,12 @@ function allocateBudget(scoredList, budget) {
 
   var rawW = candidates.map(function(c) {
     var sec = c.stock.sector || 'Other';
-    return Math.pow(Math.max(10, c.score - 35), 1.35) / Math.sqrt(sectorCounts[sec]);
+    return Math.pow(Math.max(12, c.score - 25), 1.25) / Math.sqrt(sectorCounts[sec]);
   });
   var sumW = rawW.reduce(function(acc, w) { return acc + w; }, 0);
   var weights = rawW.map(function(w) { return w / sumW; });
 
-  var maxStockCap = n === 1 ? 1.0 : (n === 2 ? 0.60 : 0.45);
+  var maxStockCap = n === 1 ? 1.0 : (n === 2 ? 0.60 : (n === 3 ? 0.45 : 0.35));
   var uniqueSectors = Object.keys(sectorCounts).length;
   var maxSectorCap = uniqueSectors >= 2 ? 0.65 : 1.0;
 
@@ -1783,7 +1825,17 @@ function allocateBudget(scoredList, budget) {
   var totalInvested = allocs.reduce(function(acc, a) { return acc + a.cost; }, 0);
   var remainingCash = budget - totalInvested;
 
-  for (var guard = 0; guard < 200; guard++) {
+  /* First ensure every selected brand gets at least 1 share if remaining cash allows */
+  for (var k = 0; k < allocs.length; k++) {
+    if (allocs[k].shares === 0 && allocs[k].item.stock.price <= remainingCash + 1e-9) {
+      allocs[k].shares = 1;
+      allocs[k].cost = allocs[k].item.stock.price;
+      totalInvested += allocs[k].cost;
+      remainingCash = budget - totalInvested;
+    }
+  }
+
+  for (var guard = 0; guard < 250; guard++) {
     var affordableAllocs = allocs.filter(function(a) { return a.item.stock.price <= remainingCash + 1e-9; });
     if (affordableAllocs.length === 0) break;
     var withinCap = affordableAllocs.filter(function(a) { return n === 1 || ((a.cost + a.item.stock.price) / budget) <= (maxStockCap + 0.08); });
@@ -1817,6 +1869,9 @@ function allocateBudget(scoredList, budget) {
 
   return {
     status: status,
+    targetCount: targetCount,
+    buyCount: buyCount,
+    extraCount: extraCount,
     allocations: finalAllocs,
     totalInvested: totalInvested,
     remainingCash: Math.max(0, remainingCash),
@@ -1867,7 +1922,8 @@ function renderAdvisorOutput(scoredList) {
   if (!outEl) return;
 
   var budget = parseNumInput(state.budgetInput);
-  var res = allocateBudget(scoredList, budget);
+  var desiredCount = Math.min(state.stockCount || 3, Math.max(1, scoredList ? scoredList.length : 1));
+  var res = allocateBudget(scoredList, budget, desiredCount);
   var html = '';
 
   if (res.status === 'no_stocks') {
@@ -1884,14 +1940,19 @@ function renderAdvisorOutput(scoredList) {
     var gain3mPct = res.totalInvested > 0 ? ((res.exp3m - res.totalInvested) / res.totalInvested) * 100 : 0;
     if (res.status === 'fallback_watch') {
       html += '<p class="plan-headline warn">' + t('msgNoBuySignals') + '</p>';
+    } else if (res.status === 'partial_buy') {
+      html += '<p class="plan-headline warn">' + t('msgPartialBuy', {
+        buyCount: locNum(res.buyCount),
+        extraCount: locNum(res.extraCount),
+        target: locNum(res.allocations.length)
+      }) + '</p>';
     }
+    var sumMsg = res.allocations.length === 1
+      ? t('sumLineSingle', { budget: tkWhole(budget), invested: tk(res.totalInvested), leftover: tk(res.remainingCash) })
+      : t('sumLine', { budget: tkWhole(budget), invested: tk(res.totalInvested), count: locNum(res.allocations.length), leftover: tk(res.remainingCash) });
+
     html += '<div class="plan-headline">' +
-      t('sumLine', {
-        budget: tkWhole(budget),
-        invested: tk(res.totalInvested),
-        count: locNum(res.allocations.length),
-        leftover: tk(res.remainingCash)
-      }) +
+      sumMsg +
       '<div class="muted" style="margin-top:4px;">' + t('sumLine3m', { val: tk(res.exp3m), pct: '<span class="' + cls(gain3mPct) + '">' + pc(gain3mPct) + '</span>' }) + '</div>' +
     '</div>';
 
@@ -2169,6 +2230,8 @@ function render(d) {
   var scoredList = effectiveStocks.map(function(s) { return scoreStock(s, m); });
   var curBudget = parseNumInput(state.budgetInput);
   var presets = [10000, 25000, 50000, 100000];
+  var maxChoices = Math.max(1, Math.min(8, effectiveStocks.length));
+  var activeCountChoice = Math.min(state.stockCount || 3, maxChoices);
 
   html += '<section class="card planner-card" id="buy-planner" aria-label="' + t('plannerTitle') + '">' +
     '<h2>' + t('plannerTitle') + '</h2>' +
@@ -2186,6 +2249,13 @@ function render(d) {
     var pressed = Number.isFinite(curBudget) && Math.round(curBudget) === amt ? 'true' : 'false';
     html += '<button type="button" class="preset-btn" data-budget="' + amt + '" aria-pressed="' + pressed + '">' + tkWhole(amt) + '</button>';
   });
+  html += '</div></div>' +
+    '<div class="planner-count-box">' +
+      '<span class="field-lbl">' + t('countLabel') + '</span>' +
+      '<div class="count-row" role="group" aria-label="' + t('countLabel') + '">';
+  for (var c = 1; c <= maxChoices; c++) {
+    html += '<button type="button" class="count-btn" data-count="' + c + '" aria-pressed="' + (c === activeCountChoice ? 'true' : 'false') + '">' + locNum(c) + '</button>';
+  }
   html += '</div></div>' +
     '<div id="advisor-output"></div>' +
     '<p class="planner-disclaimer">' + t('plannerDisclaimer') + '</p>' +
@@ -2328,6 +2398,18 @@ function render(d) {
       writeStorage(STORAGE_KEYS.budget, state.budgetInput);
       if (budgetEl) budgetEl.value = state.budgetInput;
       syncPresetPressed();
+      renderAdvisorOutput(scoredList);
+    });
+  }
+
+  var countBtns = document.querySelectorAll('#buy-planner .count-btn');
+  for (var cb = 0; cb < countBtns.length; cb++) {
+    countBtns[cb].addEventListener('click', function() {
+      state.stockCount = Number(this.getAttribute('data-count')) || 3;
+      writeStorage(STORAGE_KEYS.count, String(state.stockCount));
+      for (var x = 0; x < countBtns.length; x++) {
+        countBtns[x].setAttribute('aria-pressed', countBtns[x] === this ? 'true' : 'false');
+      }
       renderAdvisorOutput(scoredList);
     });
   }
