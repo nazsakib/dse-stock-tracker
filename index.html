@@ -6,34 +6,28 @@
 <title>DSE Stock Watch</title>
 <style>
   :root {
-    --bg: #f1f4f8;
+    --bg: #f6f7f9;
     --surface: #ffffff;
-    --surface-sub: #f8fafc;
-    --surface-hover: #f3f6fa;
-    --border: #d5dce4;
-    --border-light: #e6ebf1;
-    --text: #0f172a;
-    --text-body: #1e293b;
-    --text-muted: #475569;
-    --brand: #0a3629;
-    --brand-mid: #0f4d3b;
-    --brand-tint: #eaf4ef;
+    --surface-tint: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #111827;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --brand: #0b3d2e;
+    --brand-hover: #11523f;
+    --brand-soft: #ecf5f1;
     --up: #047857;
-    --up-bar: #10b981;
     --up-bg: #ecfdf5;
-    --up-border: #a7f3d0;
     --down: #b91c1c;
-    --down-bar: #ef4444;
     --down-bg: #fef2f2;
-    --down-border: #fecaca;
     --flat: #475569;
-    --flat-bg: #eef2f6;
-    --flat-border: #cbd5e1;
+    --flat-bg: #f1f5f9;
     --warn-bg: #fffbeb;
-    --warn-border: #eab308;
-    --warn-title: #713f12;
-    --radius: 10px;
-    --radius-sm: 6px;
+    --warn-border: #f59e0b;
+    --warn-text: #78350f;
+    --radius: 12px;
+    --radius-sm: 8px;
   }
 
   * { box-sizing: border-box; }
@@ -48,51 +42,43 @@
     overflow-x: clip;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", "SolaimanLipi", sans-serif;
     font-size: 17px;
-    line-height: 1.55;
+    line-height: 1.6;
     color: var(--text);
     background: var(--bg);
     -webkit-font-smoothing: antialiased;
   }
 
-  .num, .big, .bar-val, .range-val, .stat-val, .key-val, td.num-col {
+  .num, .big, .bar-val, .range-val, td.num-col {
     font-variant-numeric: tabular-nums lining-nums;
   }
 
-  /* Compact Top Trading Bar */
+  /* Clean Minimal Header */
   header {
     background: var(--brand);
-    color: #fff;
-    border-bottom: 3px solid #10b981;
+    color: #ffffff;
   }
 
   .header-wrap {
-    max-width: 1260px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 14px 16px;
+    padding: 18px 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
-  .brand-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 12px;
-  }
-
   header h1 {
     margin: 0;
-    font-size: clamp(22px, 2.8vw, 28px);
+    font-size: clamp(22px, 3vw, 28px);
     line-height: 1.25;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.015em;
   }
 
   header p {
-    margin: 4px 0 0;
+    margin: 2px 0 0;
     font-size: 15px;
-    color: #d1fae5;
+    color: #cde7dc;
   }
 
   .header-actions {
@@ -103,34 +89,17 @@
   }
 
   .updated {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: var(--radius-sm);
-    padding: 8px 12px;
-    min-height: 44px;
     font-size: 14px;
-    font-weight: 600;
-    color: #fff;
+    font-weight: 500;
+    color: #d7efe4;
+    padding: 6px 0;
   }
 
-  .updated-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34d399;
-    flex: none;
-  }
-
-  /* Language Segmented Switch */
   .lang-switch {
     display: inline-flex;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.32);
     border-radius: var(--radius-sm);
     overflow: hidden;
-    background: rgba(0, 0, 0, 0.18);
     flex-shrink: 0;
   }
 
@@ -138,15 +107,14 @@
     appearance: none;
     border: none;
     background: transparent;
-    color: #d1fae5;
+    color: #e2f5ec;
     min-height: 44px;
-    min-width: 56px;
+    min-width: 54px;
     padding: 6px 14px;
     font-family: inherit;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.12s ease, color 0.12s ease;
   }
 
   .lang-btn + .lang-btn {
@@ -156,21 +124,22 @@
   .lang-btn[aria-pressed="true"] {
     background: #ffffff;
     color: var(--brand);
+    font-weight: 700;
   }
 
-  /* Main Container */
+  /* Page Container */
   .wrap {
-    max-width: 1260px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 14px 14px 48px;
+    padding: 18px 16px 56px;
   }
 
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
-    margin-top: 14px;
+    padding: 20px;
+    margin-top: 16px;
     min-width: 0;
     overflow-wrap: break-word;
   }
@@ -178,7 +147,7 @@
   .top-grid, .stocks {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 16px;
     margin-top: 0;
   }
 
@@ -187,10 +156,10 @@
   }
 
   .card h2 {
-    margin: 0 0 6px;
-    font-size: 19px;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
     line-height: 1.3;
-    color: var(--text);
   }
 
   .muted {
@@ -199,133 +168,100 @@
   }
 
   .big {
-    font-size: clamp(26px, 2.5vw, 30px);
-    font-weight: 800;
+    font-size: clamp(26px, 2.8vw, 31px);
+    font-weight: 700;
     line-height: 1.15;
     letter-spacing: -0.02em;
     color: var(--text);
   }
 
-  .up { color: var(--up); font-weight: 700; }
-  .down { color: var(--down); font-weight: 700; }
-  .flat { color: var(--flat); font-weight: 700; }
+  .up { color: var(--up); font-weight: 600; }
+  .down { color: var(--down); font-weight: 600; }
+  .flat { color: var(--flat); font-weight: 600; }
 
   .pill {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    border-radius: var(--radius-sm);
-    padding: 4px 10px;
+    border-radius: 999px;
+    padding: 4px 11px;
     font-size: 14px;
-    font-weight: 700;
-    line-height: 1.4;
+    font-weight: 600;
+    line-height: 1.35;
     white-space: nowrap;
   }
 
-  .pill.up { background: var(--up-bg); color: var(--up); border: 1px solid var(--up-border); }
-  .pill.down { background: var(--down-bg); color: var(--down); border: 1px solid var(--down-border); }
-  .pill.flat { background: var(--flat-bg); color: var(--flat); border: 1px solid var(--flat-border); }
-  .pill.strong { background: #047857; color: #ffffff; border: 1px solid #065f46; }
-  .pill.warn { background: var(--warn-bg); color: var(--warn-title); border: 1px solid #facc15; }
+  .pill.up { background: var(--up-bg); color: var(--up); }
+  .pill.down { background: var(--down-bg); color: var(--down); }
+  .pill.flat { background: var(--flat-bg); color: var(--flat); }
+  .pill.strong { background: var(--up); color: #ffffff; }
+  .pill.warn { background: var(--warn-bg); color: var(--warn-text); }
 
-  /* Market Index Strip Card */
-  .market-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-light);
-  }
-
-  .market-title {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--text-muted);
-  }
-
-  .market-index-row {
+  /* Top Summary: Market + Guide */
+  .market-top {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 10px 14px;
-    margin-top: 10px;
+    justify-content: space-between;
+    gap: 8px 14px;
   }
 
-  .market-plain {
-    margin: 8px 0 0;
-    font-size: 16px;
-    color: var(--text-body);
-  }
-
-  .market-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--surface-sub);
-    overflow: hidden;
-  }
-
-  .stat-tile {
-    padding: 8px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    border-bottom: 1px solid var(--border-light);
-    border-right: 1px solid var(--border-light);
-  }
-
-  .stat-tile:nth-child(2n) { border-right: none; }
-  .stat-tile:nth-last-child(-n+2) { border-bottom: none; }
-
-  .stat-lbl {
-    font-size: 13px;
+  .market-label {
+    font-size: 14px;
     font-weight: 600;
     color: var(--text-muted);
   }
 
-  .stat-val {
-    font-size: 17px;
-    font-weight: 800;
+  .market-value-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    margin-top: 6px;
   }
 
-  /* How-to Guide Card */
-  .howto h2 {
-    font-size: 17px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-light);
+  .market-plain {
+    margin: 10px 0 0;
+    font-size: 16px;
+    color: var(--text-body);
   }
 
-  .howto ol {
+  .market-moves {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 15px;
+  }
+
+  .market-move-item span {
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+
+  .howto ul {
     margin: 10px 0 0;
     padding-left: 20px;
+    color: var(--text-body);
+    font-size: 16px;
   }
 
   .howto li {
     margin-top: 6px;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--text-body);
   }
 
   .howto li:first-child { margin-top: 0; }
 
-  /* Trading Toolbar */
+  /* Calm Watchlist Bar */
   .toolbar {
-    margin: 18px 0 12px;
-    padding: 10px 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    margin: 28px 0 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
   }
 
   .toolbar-left {
@@ -338,42 +274,51 @@
 
   .toolbar-title {
     margin: 0;
-    font-size: 17px;
-    font-weight: 800;
+    font-size: 20px;
+    font-weight: 700;
     color: var(--text);
-    white-space: nowrap;
   }
 
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
   }
 
   .filter-btn {
     appearance: none;
     border: 1px solid var(--border);
-    background: var(--surface-sub);
+    background: var(--surface);
     color: var(--text-body);
-    border-radius: var(--radius-sm);
+    border-radius: 999px;
     min-height: 44px;
-    padding: 6px 13px;
+    padding: 6px 14px;
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
   }
 
-  .filter-btn:hover {
-    border-color: var(--brand);
-    background: var(--brand-tint);
-  }
+  .filter-btn:hover { border-color: var(--border-strong); }
 
   .filter-btn[aria-pressed="true"] {
-    background: var(--brand);
-    border-color: var(--brand);
-    color: #fff;
+    background: var(--text);
+    border-color: var(--text);
+    color: #ffffff;
+  }
+
+  .sector-select {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-body);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
   }
 
   .view-switch {
@@ -381,7 +326,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     overflow: hidden;
-    background: var(--surface-sub);
+    background: var(--surface);
   }
 
   .view-btn {
@@ -393,198 +338,92 @@
     padding: 6px 14px;
     font-family: inherit;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
   }
 
-  .view-btn + .view-btn {
-    border-left: 1px solid var(--border);
-  }
+  .view-btn + .view-btn { border-left: 1px solid var(--border); }
 
   .view-btn[aria-pressed="true"] {
     background: var(--text);
-    color: #fff;
+    color: #ffffff;
   }
 
-  .lang-btn:focus-visible,
-  .filter-btn:focus-visible,
-  .view-btn:focus-visible,
-  .retry-btn:focus-visible,
-  .preset-btn:focus-visible,
-  .btn-secondary:focus-visible,
-  .btn-danger:focus-visible,
-  .btn-primary:focus-visible,
+  button:focus-visible,
   input:focus-visible,
   select:focus-visible {
     outline: 3px solid #2563eb;
     outline-offset: 2px;
   }
 
-  /* Stock Cards */
+  /* Clean, Uncluttered Stock Card */
   .stock-card {
     display: flex;
     flex-direction: column;
-    padding: 18px;
+    padding: 20px;
   }
 
-  .stock-card.is-hidden {
-    display: none;
-  }
+  .stock-card.is-hidden { display: none; }
 
   .stock-head {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border-light);
+    gap: 8px;
   }
 
   .stock-title-wrap { min-width: 0; }
 
-  .ticker-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
+  .stock-head h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
   }
 
-  .ticker-badge {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    padding: 2px 8px;
-    border-radius: 4px;
-    background: var(--text);
-    color: #fff;
-  }
-
-  .sector-tag {
-    font-size: 13px;
+  .ticker-inline {
+    font-size: 14px;
     font-weight: 600;
     color: var(--text-muted);
-    background: var(--surface-sub);
-    border: 1px solid var(--border-light);
-    border-radius: 4px;
-    padding: 2px 8px;
-  }
-
-  .manual-tag {
-    font-size: 12px;
-    font-weight: 700;
-    color: #7c2d12;
-    background: #ffedd5;
-    border: 1px solid #fdba74;
-    border-radius: 4px;
-    padding: 2px 7px;
-  }
-
-  .core-tag {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--brand);
-    background: var(--brand-tint);
-    border: 1px solid #a7f3d0;
-    border-radius: 4px;
-    padding: 2px 7px;
-  }
-
-  .stock-head h2 {
-    margin: 6px 0 2px;
-    font-size: 21px;
-    font-weight: 800;
-    line-height: 1.25;
+    margin-left: 6px;
   }
 
   .stock-sub {
+    margin-top: 2px;
     font-size: 15px;
     color: var(--text-muted);
-    font-weight: 500;
   }
 
   .price-box {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 12px;
-    background: var(--surface-sub);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
+    align-items: baseline;
+    gap: 6px 12px;
   }
 
-  .day-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: var(--radius-sm);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.35;
-  }
-
-  .day-pill.up { background: var(--up-bg); color: var(--up); border: 1px solid var(--up-border); }
-  .day-pill.down { background: var(--down-bg); color: var(--down); border: 1px solid var(--down-border); }
-  .day-pill.flat { background: var(--flat-bg); color: var(--flat); border: 1px solid var(--flat-border); }
-
-  /* Key Trading Metrics Strip */
-  .key-strip {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 12px;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    background: var(--surface-sub);
-    overflow: hidden;
-  }
-
-  .key-cell {
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border-light);
-    border-right: 1px solid var(--border-light);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .key-cell:nth-child(2n) { border-right: none; }
-  .key-cell:nth-last-child(-n+2) { border-bottom: none; }
-
-  .key-lbl {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--text-muted);
-  }
-
-  .key-val {
+  .day-change {
     font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
+    font-weight: 600;
   }
 
-  /* Performance Bars */
+  .stock-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 12px;
+  }
+
+  /* Simple Momentum Bars */
   .bars-section {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border-light);
-  }
-
-  .section-kicker {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    color: var(--text-muted);
-    margin: 0 0 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
   }
 
   .bar-row {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 8px;
+    margin-top: 9px;
   }
 
   .bar-row:first-child { margin-top: 0; }
@@ -593,27 +432,25 @@
     width: 78px;
     flex: none;
     font-size: 15px;
-    font-weight: 600;
     color: var(--text-muted);
   }
 
   .bar-track {
     flex: 1;
-    min-width: 60px;
+    min-width: 50px;
     height: 10px;
     background: var(--flat-bg);
-    border-radius: 3px;
+    border-radius: 999px;
     overflow: hidden;
   }
 
   .bar-fill {
     height: 100%;
-    border-radius: 3px;
-    transition: width 0.3s ease;
+    border-radius: 999px;
   }
 
-  .bar-fill.up { background: var(--up-bar); }
-  .bar-fill.down { background: var(--down-bar); }
+  .bar-fill.up { background: #10b981; }
+  .bar-fill.down { background: #ef4444; }
   .bar-fill.flat { background: #94a3b8; }
 
   .bar-val {
@@ -621,115 +458,79 @@
     flex: none;
     text-align: right;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
   }
 
-  /* Yahoo-Finance Style Price Range Bar */
+  /* Clean Expected Range (No nested boxes!) */
   .range {
-    background: var(--surface-sub);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    padding: 12px;
-    margin-top: 12px;
-    font-size: 15px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
   }
 
   .range-top {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 6px;
+    gap: 4px 10px;
   }
 
-  .range b { font-size: 15px; color: var(--text); }
-
-  .range-pos-note {
-    font-size: 13px;
+  .range b {
+    font-size: 15px;
     font-weight: 600;
+    color: var(--text);
+  }
+
+  .range-usual-note {
+    font-size: 14px;
     color: var(--text-muted);
   }
 
-  .range-slider {
-    position: relative;
-    padding-top: 14px;
-    margin: 6px 2px 10px;
-  }
-
-  .range-needle {
-    position: absolute;
-    top: 0;
-    width: 0;
-    height: 0;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 9px solid var(--text);
-    transform: translateX(-50%);
-  }
-
-  .range-track {
+  .range-bar-wrap {
     position: relative;
     height: 6px;
-    background: #d1d9e2;
+    background: #e2e8f0;
     border-radius: 999px;
+    margin: 12px 0 8px;
   }
 
-  .range-usual-tick {
+  .range-dot {
     position: absolute;
-    top: -3px;
-    width: 2px;
+    top: 50%;
+    width: 12px;
     height: 12px;
-    background: #475569;
-    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--text);
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transform: translate(-50%, -50%);
   }
 
-  .range-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border: 1px solid var(--border-light);
-    border-radius: 4px;
-    background: var(--surface);
-    overflow: hidden;
-  }
-
-  .range-cell {
-    padding: 6px 8px;
+  .range-endpoints {
     display: flex;
-    flex-direction: column;
     justify-content: space-between;
-    gap: 2px;
-    border-right: 1px solid var(--border-light);
-  }
-
-  .range-cell:last-child { border-right: none; }
-
-  .range-lbl {
-    font-size: 12px;
-    font-weight: 600;
+    gap: 12px;
+    font-size: 14px;
     color: var(--text-muted);
-    line-height: 1.3;
   }
 
-  .range-val {
-    font-size: 15px;
-    font-weight: 800;
+  .range-endpoints .range-val {
     color: var(--text);
-    white-space: nowrap;
+    font-weight: 600;
   }
 
   .note {
-    margin: 12px 0 0;
-    flex: 1;
-    padding: 10px 12px;
-    background: var(--surface-sub);
-    border-left: 3px solid var(--brand);
-    border-radius: 0 4px 4px 0;
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
     font-size: 16px;
     color: var(--text-body);
+    flex: 1;
   }
 
-  /* Desktop Watchlist Table View */
+  /* Desktop List/Table View */
   .table-wrap {
     display: none;
     background: var(--surface);
@@ -745,18 +546,15 @@
     width: 100%;
     border-collapse: collapse;
     font-size: 15px;
-    min-width: 860px;
+    min-width: 820px;
   }
 
   table.watchlist-tbl th {
     text-align: left;
-    padding: 12px 14px;
-    background: var(--surface-sub);
+    padding: 13px 16px;
     border-bottom: 1px solid var(--border);
     font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    font-weight: 600;
     color: var(--text-muted);
     white-space: nowrap;
   }
@@ -768,68 +566,49 @@
   }
 
   table.watchlist-tbl td {
-    padding: 13px 14px;
-    border-bottom: 1px solid var(--border-light);
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
     vertical-align: middle;
   }
 
   table.watchlist-tbl tr:last-child td { border-bottom: none; }
   table.watchlist-tbl tbody tr.is-hidden { display: none; }
-  table.watchlist-tbl tbody tr:hover { background: var(--surface-hover); }
+  table.watchlist-tbl tbody tr:hover { background: var(--surface-tint); }
 
   .tbl-sub {
     display: block;
     font-size: 13px;
     color: var(--text-muted);
-    margin-top: 2px;
+    margin-top: 1px;
   }
 
   /* =========================================================
-     BUY RECOMMENDATION & INVESTMENT PLANNER SECTION
+     SIMPLE BUY PLANNER (EASY TO UNDERSTAND)
      ========================================================= */
   .planner-card {
-    margin-top: 20px;
-    border-top: 3px solid var(--brand);
-  }
-
-  .planner-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px 14px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border-light);
-  }
-
-  .planner-head h2 {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 800;
+    margin-top: 28px;
+    padding: 22px;
   }
 
   .planner-sub {
-    margin: 4px 0 0;
-    font-size: 15px;
-    color: var(--text-muted);
+    margin: 6px 0 0;
+    font-size: 16px;
+    color: var(--text-body);
+    max-width: 65ch;
   }
 
   .planner-controls {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    margin-top: 14px;
-    padding: 14px;
-    background: var(--surface-sub);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
+    margin-top: 18px;
   }
 
   .field-lbl {
     display: block;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
     margin-bottom: 6px;
   }
 
@@ -837,22 +616,19 @@
     display: flex;
     align-items: center;
     background: var(--surface);
-    border: 1.5px solid var(--border);
+    border: 1.5px solid var(--border-strong);
     border-radius: var(--radius-sm);
-    padding: 0 12px;
+    padding: 0 14px;
     min-height: 48px;
   }
 
-  .budget-input-wrap:focus-within {
-    border-color: var(--brand);
-  }
+  .budget-input-wrap:focus-within { border-color: var(--brand); }
 
   .currency-prefix {
     font-size: 20px;
-    font-weight: 800;
-    color: var(--brand);
+    font-weight: 700;
+    color: var(--text-muted);
     margin-right: 8px;
-    flex: none;
   }
 
   .budget-input {
@@ -862,234 +638,136 @@
     min-width: 0;
     min-height: 44px;
     font-family: inherit;
-    font-size: 18px;
-    font-weight: 800;
+    font-size: 19px;
+    font-weight: 700;
     color: var(--text);
     font-variant-numeric: tabular-nums;
     outline: none;
   }
 
   .preset-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .preset-btn {
     appearance: none;
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--surface-tint);
     color: var(--text-body);
-    border-radius: var(--radius-sm);
+    border-radius: 999px;
     min-height: 44px;
-    padding: 8px 10px;
+    padding: 6px 16px;
     font-family: inherit;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     font-variant-numeric: tabular-nums;
-  }
-
-  .preset-btn:hover {
-    border-color: var(--brand);
-    background: var(--brand-tint);
   }
 
   .preset-btn[aria-pressed="true"] {
     background: var(--brand);
     border-color: var(--brand);
-    color: #fff;
+    color: #ffffff;
   }
 
-  .planner-summary {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 14px;
-    border: 1px solid var(--border);
+  .plan-headline {
+    margin: 20px 0 0;
+    padding: 14px 16px;
+    background: var(--brand-soft);
     border-radius: var(--radius-sm);
-    background: var(--surface-sub);
-    overflow: hidden;
-  }
-
-  .planner-notice {
-    margin-top: 12px;
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--warn-border);
-    background: var(--warn-bg);
-    color: var(--warn-title);
-    font-size: 15px;
-    font-weight: 600;
-  }
-
-  .planner-notice.info {
-    border-color: var(--border);
-    background: var(--surface-sub);
-    color: var(--text-body);
-  }
-
-  .alloc-cards {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    margin-top: 14px;
-  }
-
-  .alloc-card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    padding: 14px;
-  }
-
-  .alloc-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .alloc-id {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-
-  .rank-chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 30px;
-    height: 26px;
-    padding: 0 7px;
-    border-radius: 4px;
-    background: var(--brand-tint);
-    color: var(--brand);
-    font-size: 13px;
-    font-weight: 800;
-  }
-
-  .alloc-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .score-chip {
-    font-size: 13px;
-    font-weight: 800;
-    padding: 4px 9px;
-    border-radius: var(--radius-sm);
-    background: var(--surface-sub);
-    border: 1px solid var(--border);
+    font-size: 17px;
     color: var(--text);
+  }
+
+  .plan-headline.warn {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+  }
+
+  .plan-list {
+    margin-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .plan-row {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .plan-row-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .plan-stock-name {
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .plan-buy-qty {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--brand);
     font-variant-numeric: tabular-nums;
   }
 
-  .alloc-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border: 1px solid var(--border-light);
-    border-radius: 4px;
-    background: var(--surface-sub);
-    margin-top: 10px;
-    overflow: hidden;
-  }
-
-  .alloc-reasons {
-    margin: 10px 0 0;
-    padding: 0 0 0 18px;
-    font-size: 14px;
+  .plan-reason {
+    margin: 0;
+    font-size: 16px;
     color: var(--text-body);
   }
 
-  .alloc-reasons li {
-    margin-top: 4px;
+  .all-scores-details {
+    margin-top: 16px;
   }
 
-  .alloc-table-wrap {
-    display: none;
-    margin-top: 14px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    overflow-x: auto;
-  }
-
-  table.alloc-tbl {
-    width: 100%;
-    border-collapse: collapse;
+  .all-scores-details summary {
+    cursor: pointer;
     font-size: 15px;
-    min-width: 820px;
+    font-weight: 600;
+    color: var(--brand);
+    padding: 8px 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
   }
 
-  table.alloc-tbl th {
-    text-align: left;
-    padding: 11px 12px;
-    background: var(--surface-sub);
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-
-  table.alloc-tbl th.num-col,
-  table.alloc-tbl td.num-col {
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  table.alloc-tbl td {
-    padding: 12px;
-    border-bottom: 1px solid var(--border-light);
-    vertical-align: top;
-  }
-
-  table.alloc-tbl tr:last-child td { border-bottom: none; }
-
-  .all-scores-box {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border-light);
-  }
-
-  .score-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+  .score-simple-list {
     margin-top: 8px;
+    border-top: 1px solid var(--border);
   }
 
-  .score-row-item {
+  .score-simple-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 9px 12px;
-    background: var(--surface-sub);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    font-size: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
   }
 
   .planner-disclaimer {
-    margin-top: 14px;
+    margin: 14px 0 0;
     font-size: 14px;
     color: var(--text-muted);
   }
 
   /* =========================================================
-     MANAGE TRACKED STOCKS (ADD / REMOVE / RESTORE DEFAULT 6)
+     MANAGE TRACKED STOCKS (CLEAN COLLAPSIBLE PANEL)
      ========================================================= */
   .manage-card {
     margin-top: 16px;
+    padding: 20px;
   }
 
   .manage-toggle-bar {
@@ -1097,79 +775,60 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 14px;
-  }
-
-  .manage-toggle-bar h2 {
-    margin: 0;
-    font-size: 19px;
+    gap: 12px;
   }
 
   .manage-panel {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border-light);
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
   }
 
-  .manage-panel[hidden] {
-    display: none;
-  }
+  .manage-panel[hidden] { display: none; }
 
   .manage-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 10px;
+    margin-bottom: 12px;
   }
 
-  .btn-primary,
-  .btn-secondary,
-  .btn-danger {
+  .btn-primary, .btn-secondary, .btn-danger {
     appearance: none;
     border-radius: var(--radius-sm);
     min-height: 44px;
     min-width: 44px;
-    padding: 8px 14px;
+    padding: 8px 16px;
     font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
   }
 
   .btn-primary {
     border: 1px solid var(--brand);
     background: var(--brand);
-    color: #fff;
+    color: #ffffff;
   }
 
-  .btn-primary:hover { background: var(--brand-mid); }
+  .btn-primary:hover { background: var(--brand-hover); }
 
   .btn-secondary {
-    border: 1px solid var(--border);
-    background: var(--surface-sub);
-    color: var(--text-body);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
   }
 
-  .btn-secondary:hover {
-    border-color: var(--brand);
-    background: var(--brand-tint);
-  }
+  .btn-secondary:hover { background: var(--surface-tint); }
 
   .btn-danger {
-    border: 1px solid var(--down-border);
+    border: 1px solid #fecaca;
     background: var(--down-bg);
     color: var(--down);
   }
 
-  .btn-danger:hover {
-    background: #fee2e2;
-  }
-
   .manage-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    margin-top: 12px;
+    border-top: 1px solid var(--border);
   }
 
   .manage-item {
@@ -1178,39 +837,26 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 10px 12px;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    background: var(--surface-sub);
-  }
-
-  .manage-item-info {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
   }
 
   .manage-subhead {
-    margin: 16px 0 6px;
+    margin: 20px 0 8px;
     font-size: 16px;
-    font-weight: 800;
-    color: var(--text);
+    font-weight: 700;
   }
 
   .preset-picks {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 8px;
   }
 
   .custom-form {
-    margin-top: 12px;
-    padding: 14px;
-    background: var(--surface-sub);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
   }
 
   .form-grid {
@@ -1219,17 +865,15 @@
     gap: 10px;
   }
 
-  .form-field {
-    min-width: 0;
-  }
+  .form-field { min-width: 0; }
 
   .form-control {
     width: 100%;
     max-width: 100%;
     min-width: 0;
     min-height: 46px;
-    padding: 8px 11px;
-    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
     background: var(--surface);
     color: var(--text);
@@ -1237,34 +881,40 @@
     font-size: 16px;
   }
 
+  .optional-details {
+    margin-top: 12px;
+  }
+
+  .optional-details summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 6px 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
   .form-msg {
     margin-top: 10px;
-    padding: 9px 12px;
+    padding: 10px 12px;
     border-radius: var(--radius-sm);
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 600;
   }
 
-  .form-msg.err {
-    background: var(--down-bg);
-    color: var(--down);
-    border: 1px solid var(--down-border);
-  }
-
-  .form-msg.ok {
-    background: var(--up-bg);
-    color: var(--up);
-    border: 1px solid var(--up-border);
-  }
+  .form-msg.err { background: var(--down-bg); color: var(--down); }
+  .form-msg.ok { background: var(--up-bg); color: var(--up); }
 
   /* Disclaimer */
   .warn {
     background: var(--warn-bg);
-    border: 1.5px solid var(--warn-border);
+    border: 1px solid #fcd34d;
   }
 
   .warn h2 {
-    color: var(--warn-title);
+    color: var(--warn-text);
     font-size: 18px;
   }
 
@@ -1274,44 +924,17 @@
     font-size: 16px;
   }
 
-  /* Loading & Error States */
+  /* Loading & Error */
   .loading {
     text-align: center;
-    padding: 24px 16px;
+    padding: 36px 16px;
     font-size: 18px;
     color: var(--text-muted);
   }
 
-  .skeleton-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    margin-top: 12px;
-  }
-
-  .skeleton-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-  }
-
-  .skel-line {
-    height: 15px;
-    border-radius: 4px;
-    background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.4s infinite linear;
-  }
-
-  @keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
-
   .error-card {
-    border: 1.5px solid #f87171;
-    background: #fef2f2;
+    border-color: #fca5a5;
+    background: var(--down-bg);
   }
 
   .error-card h2 { color: var(--down); }
@@ -1322,27 +945,24 @@
     border: none;
     border-radius: var(--radius-sm);
     background: var(--brand);
-    color: #fff;
+    color: #ffffff;
     min-height: 48px;
     padding: 10px 20px;
     font-family: inherit;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
   }
 
-  .retry-btn:hover { background: var(--brand-mid); }
-
   footer {
-    margin-top: 22px;
-    padding: 14px 8px 0;
-    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 16px;
     color: var(--text-muted);
     font-size: 14px;
     text-align: center;
   }
 
-  /* Responsive Breakpoints */
+  /* Responsive */
   @media (min-width: 540px) {
     .stock-head {
       flex-direction: row;
@@ -1354,127 +974,54 @@
       flex-direction: column;
       align-items: flex-end;
       text-align: right;
-      gap: 4px;
-      padding: 0;
-      background: transparent;
-      border: none;
+      gap: 2px;
       flex-shrink: 0;
     }
 
-    .market-stats,
-    .planner-summary {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .market-stats .stat-tile,
-    .planner-summary .stat-tile {
-      border-bottom: none;
-      border-right: 1px solid var(--border-light);
-    }
-
-    .market-stats .stat-tile:nth-child(2n),
-    .planner-summary .stat-tile:nth-child(2n) { border-right: 1px solid var(--border-light); }
-
-    .market-stats .stat-tile:last-child,
-    .planner-summary .stat-tile:last-child { border-right: none; }
-
-    .key-strip {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .key-cell {
-      border-bottom: none;
-      border-right: 1px solid var(--border-light);
-    }
-
-    .key-cell:nth-child(2n) { border-right: 1px solid var(--border-light); }
-    .key-cell:last-child { border-right: none; }
-
     .form-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .preset-row {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 760px) {
     .header-wrap {
-      padding: 16px 22px;
+      padding: 20px 24px;
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
     }
 
     .wrap {
-      padding: 18px 22px 56px;
+      padding: 22px 24px 64px;
     }
 
     .top-grid {
-      grid-template-columns: 1.3fr 0.9fr;
+      grid-template-columns: 1.25fr 0.95fr;
     }
 
-    .stocks, .skeleton-grid, .manage-list, .score-list {
+    .stocks {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
-
-    .manage-list, .score-list { gap: 10px; }
 
     .view-switch { display: inline-flex; }
 
     .planner-controls {
-      grid-template-columns: 280px 1fr;
+      grid-template-columns: 260px 1fr;
       align-items: end;
     }
-
-    .alloc-cards { display: none; }
-    .alloc-table-wrap { display: block; }
-
-    .form-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1120px) {
-    .header-wrap, .wrap {
-      padding-left: 26px;
-      padding-right: 26px;
-    }
-
-    .stock-card { padding: 20px; }
 
     .form-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
-  /* Compact Phones (320px - 355px) */
   @media (max-width: 355px) {
     body { font-size: 16px; }
-    .wrap { padding: 10px 10px 40px; }
-    .card, .stock-card { padding: 14px; }
-    .bar-row { gap: 8px; }
+    .wrap { padding: 12px 12px 44px; }
+    .card, .stock-card, .planner-card, .manage-card { padding: 16px; }
     .bar-row .lbl { width: 70px; font-size: 14px; }
     .bar-val { min-width: 72px; font-size: 14px; }
-    .range-grid, .alloc-metrics { grid-template-columns: minmax(0, 1fr); }
-    .range-cell, .alloc-metrics .range-cell {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      border-right: none;
-      border-bottom: 1px solid var(--border-light);
-      padding: 7px 9px;
-    }
-    .range-cell:last-child, .alloc-metrics .range-cell:last-child { border-bottom: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
   }
 </style>
 </head>
@@ -1482,9 +1029,7 @@
 <header>
   <div class="header-wrap">
     <div>
-      <div class="brand-row">
-        <h1 id="hdr-title">DSE Stock Watch</h1>
-      </div>
+      <h1 id="hdr-title">DSE Stock Watch</h1>
       <p id="hdr-sub">Simple daily prices for 6 stocks. No difficult words.</p>
     </div>
     <div class="header-actions">
@@ -1492,7 +1037,7 @@
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" class="lang-btn" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
       </div>
-      <span class="updated" id="updated" aria-live="polite"><span class="updated-dot" aria-hidden="true"></span>Loading…</span>
+      <span class="updated" id="updated" aria-live="polite">Loading…</span>
     </div>
   </div>
 </header>
@@ -1500,28 +1045,14 @@
 <div class="wrap">
   <main>
     <div id="app" aria-live="polite">
-      <div class="loading" id="loading-msg">
-        Loading today's prices…<br>
+      <div class="loading">
+        Loading today’s prices…<br>
         <span lang="bn">আজকের দাম আসছে…</span>
-      </div>
-      <div class="skeleton-grid" aria-hidden="true">
-        <div class="skeleton-card">
-          <div class="skel-line" style="width:55%;height:20px;"></div>
-          <div class="skel-line" style="width:35%;margin-top:10px;"></div>
-          <div class="skel-line" style="width:100%;margin-top:18px;"></div>
-          <div class="skel-line" style="width:85%;margin-top:8px;"></div>
-        </div>
-        <div class="skeleton-card">
-          <div class="skel-line" style="width:50%;height:20px;"></div>
-          <div class="skel-line" style="width:40%;margin-top:10px;"></div>
-          <div class="skel-line" style="width:100%;margin-top:18px;"></div>
-          <div class="skel-line" style="width:80%;margin-top:8px;"></div>
-        </div>
       </div>
     </div>
 
     <div class="card warn" id="warn-card">
-      <h2 id="warn-title"><span aria-hidden="true">⚠️</span> Please read</h2>
+      <h2 id="warn-title">Please read</h2>
       <p id="warn-body">The “what may happen next” prices are <b>guesses from past prices, not a promise</b>. Prices can go outside this range. Never invest money you need soon.</p>
     </div>
   </main>
@@ -1545,6 +1076,7 @@ var state = {
   removedDefaults: [],
   customStocks: [],
   activeFilter: 'all',
+  activeSector: 'all',
   activeView: 'cards',
   budgetInput: '50000',
   manageOpen: false,
@@ -1646,8 +1178,8 @@ function sanitizeCustomStock(item) {
     resistance: res,
     next1m: n1m,
     next3m: n3m,
-    note: String(item.note || 'User-added stock using manual price inputs.').trim().slice(0, 220),
-    noteBn: String(item.noteBn || 'ব্যবহারকারীর হাতে যোগ করা শেয়ার (ম্যানুয়াল দাম)।').trim().slice(0, 220),
+    note: String(item.note || 'Added manually using your entered price.').trim().slice(0, 220),
+    noteBn: String(item.noteBn || 'আপনার দেওয়া দাম অনুযায়ী হাতে যোগ করা শেয়ার।').trim().slice(0, 220),
     isCustom: true
   };
 }
@@ -1685,7 +1217,7 @@ function loadSavedState() {
 }
 
 /* =========================================================
-   I18N DICTIONARY & HELPERS (EN | বাংলা)
+   I18N DICTIONARY (SIMPLE, PLAIN ENGLISH & BANGLA)
    ========================================================= */
 var SECTOR_BN = {
   'Bank': 'ব্যাংক',
@@ -1709,57 +1241,48 @@ var TREND_BN = {
 
 var I18N = {
   en: {
-    pageTitle: 'DSE Stock Watch — Daily Market & Buy Planner',
+    pageTitle: 'DSE Stock Watch',
     hdrTitle: 'DSE Stock Watch',
-    hdrSub: 'Simple daily prices for {n} tracked stocks. No difficult words.',
+    hdrSub: 'Simple daily prices for {n} stocks. No difficult words.',
     loadingStatus: 'Loading…',
-    loadingMsg: 'Loading today’s prices…',
-    lastUpdated: 'Last updated: {date}',
+    lastUpdated: 'Updated {date}',
     loadFailedShort: 'Could not load',
     loadFailedTitle: 'Unable to load prices',
     loadFailedMsg: 'Could not load today’s prices. Please try again.',
-    retry: 'Retry',
-    marketAria: 'Market Overview',
-    marketTitle: '{name} — Overall Market',
-    marketBadge: 'Market: {trend}',
-    marketClose: 'Close: {date}',
-    stat7d: '7 Days',
-    stat1m: '1 Month',
-    stat3m: '3 Months',
-    stat1y: '1 Year',
+    retry: 'Try again',
+    marketTitle: 'Whole Market ({name})',
+    marketBadge: '{trend}',
+    marketClose: 'Close on {date}',
+    stat7d: '7D',
+    stat1m: '1M',
+    stat3m: '3M',
+    stat1y: '1Y',
     howtoTitle: 'How to read this page',
-    howto1: '<b class="up">Green (▲)</b> means price went up. <b class="down">Red (▼)</b> means it went down.',
-    howto2: 'Bars show price moves over the <b>last 7 days, 1 month and 3 months</b>.',
-    howto3: 'Range sliders show <b>Next 1M / 3M</b> low, usual and high estimates (<b>▼</b> = today’s price).',
-    howto4: 'Use the <b>Buy Planner</b> below to split your Taka budget into whole shares, or customize your stock list.',
-    watchlistTitle: 'Watchlist ({n})',
+    howto1: '<b class="up">Green</b> means the price went up. <b class="down">Red</b> means it went down.',
+    howto2: 'Bars show how much the price moved in the <b>last 7 days, 1 month and 3 months</b>.',
+    howto3: 'Price ranges show where the price may go next, with the black dot showing today’s price.',
+    watchlistTitle: 'Stocks ({n})',
     filterAll: 'All',
-    filterUp: '▲ Up',
-    filterDown: '▼ Down',
-    filterSideways: '● Sideways',
+    filterUp: 'Going Up',
+    filterDown: 'Going Down',
+    filterSideways: 'Sideways',
+    allSectors: 'All sectors',
     viewCards: 'Cards',
-    viewTable: 'Table',
-    emptyStocks: 'No stocks in your active list right now. Open Manage Stocks below to restore the default 6.',
+    viewTable: 'List',
+    emptyStocks: 'No stocks in your list right now. Click "Edit stock list" below to restore the default 6.',
     todayWordUp: '▲ Up',
     todayWordDown: '▼ Down',
     todayWordFlat: '— Same',
     todaySuffix: 'today',
-    keyTrend: 'Trend',
-    key1y: '1Y Change',
-    keySupport: 'Support',
-    keyResistance: 'Resistance',
-    priceChangeTitle: 'Price Change',
+    trendLabel: 'Trend:',
+    yearLabel: '1 year:',
     lbl7d: '7 days',
     lbl1m: '1 month',
     lbl3m: '3 months',
     next1mTitle: 'Next 1 month',
     next3mTitle: 'Next 3 months',
-    nowLabel: '▼ Now: {price} ({pos})',
-    rangePct: '{pct}% of range',
-    rangeBelowLow: 'Below low',
-    rangeAboveHigh: 'Above high',
+    usualNote: 'Usual around {price}',
     rangeLow: 'Low',
-    rangeUsual: 'Usual',
     rangeHigh: 'High',
     coreTag: 'Default 6',
     manualTag: 'Manual',
@@ -1772,123 +1295,106 @@ var I18N = {
     tbl3m: '3M',
     tbl1y: '1Y',
     tblNext1m: 'Next 1M Range',
-    plannerTitle: 'Which Stocks to Buy Today — Investment Planner',
-    plannerSub: 'Daily quantitative score (0–100) from trend, support/resistance margin & 1M/3M targets. Enter your budget to get exact whole-share quantities.',
-    budgetLabel: 'Your Investment Money (BDT ৳)',
-    budgetPlaceholder: 'e.g. 50000',
-    quickLabel: 'Quick amounts',
-    sumStocks: 'Stocks to Buy',
-    sumInvested: 'Total Invested',
-    sumLeftover: 'Cash Leftover',
-    sumTarget3m: 'Est. 3M Usual Value',
+    plannerTitle: 'What to Buy Today',
+    plannerSub: 'Enter how much Taka you want to invest. Our daily formula checks trend, price safety, and 3-month upside to suggest whole shares.',
+    budgetLabel: 'How much money do you want to invest? (৳)',
+    budgetPlaceholder: '50000',
+    sumLine: 'With {budget}, you can invest <b>{invested}</b> across <b>{count}</b> stocks (<b>{leftover}</b> left over).',
+    sumLine3m: 'Estimated 3-month usual value: <b>{val}</b> ({pct}).',
     tierStrongBuy: 'Strong Buy',
     tierBuy: 'Buy',
     tierHold: 'Hold / Watch',
-    tierAvoid: 'Avoid / Risk',
-    colRank: 'Rank',
-    colAction: 'Signal',
-    colScore: 'Score',
-    colShares: 'Shares',
-    colCost: 'Total Cost',
-    colWeight: 'Share %',
-    colWhy: 'Why Suggested',
+    tierAvoid: 'Avoid',
+    buySharesAction: 'Buy {shares}',
     sharesUnit: '{n} shares',
     sharesOne: '1 share',
-    allScoresTitle: 'All Tracked Stocks — Daily Algorithm Scores',
-    msgInvalidBudget: 'Enter an investment amount greater than ৳0 (or tap a quick amount above) to calculate shares.',
-    msgBudgetTooLarge: 'Please enter a budget up to ৳10,00,00,000 (10 crore).',
-    msgBudgetSmall: 'Your budget ({budget}) is below the lowest share price ({min}). Increase your budget to buy at least 1 whole share.',
-    msgNoStocks: 'No stocks active to analyze. Restore the default 6 stocks or add a stock below.',
-    msgNoBuySignals: 'No stocks currently meet the Strong Buy / Buy threshold (score ≥ 60). Showing top Watchlist hold options conservatively — consider waiting or buying gradually.',
-    msgAllAvoid: 'All active stocks scored below Watch threshold today. Holding cash may be safer right now.',
-    msgSingleStockWarn: 'Only 1 candidate qualified today, so allocation is concentrated in 1 stock.',
-    plannerDisclaimer: 'Algorithm note: Automated analysis based solely on closing prices, support/resistance, and past moves — not personal investment advice.',
-    manageTitle: 'Manage Tracked Stocks ({active} active)',
-    manageSub: 'The best 6 core stocks stay enabled by default for every visitor. Add or remove stocks for your own view (saved on this device).',
-    manageShow: 'Add / Remove Stocks',
-    manageHide: 'Hide Panel',
+    scoreLabel: 'Score {score}/100',
+    seeAllScores: 'See daily scores for all {n} stocks',
+    msgInvalidBudget: 'Enter an amount above ৳0 or pick one of the quick amounts above.',
+    msgBudgetTooLarge: 'Please enter an amount up to ৳10,00,00,000.',
+    msgBudgetSmall: 'Your budget ({budget}) is less than 1 share of the cheapest pick ({min}). Increase the amount to see a plan.',
+    msgNoStocks: 'No stocks available to analyze. Restore the default 6 stocks below.',
+    msgNoBuySignals: 'None of the stocks scored high enough for a clear Buy today. Showing the safest watchlist options below — you may want to wait.',
+    msgAllAvoid: 'All active stocks scored low today. Keeping cash in hand may be safer.',
+    plannerDisclaimer: 'This suggestion comes from an automated price formula, not personal financial advice.',
+    manageTitle: 'Customize Your Stock List ({active} active)',
+    manageSub: 'The 6 main DSE stocks are always included by default for everyone. You can add or remove stocks for your own view.',
+    manageShow: 'Edit stock list',
+    manageHide: 'Close',
     btnRemove: 'Remove',
-    btnRestoreDefaults: 'Restore Removed Defaults ({n})',
-    btnResetAll: 'Reset to Default 6',
-    presetsTitle: 'Quick-Add Popular DSE Stocks (Pre-fills editable manual price)',
-    presetLoaded: 'Loaded {ticker} below — verify or edit today’s DSE price and click Add.',
+    btnRestoreDefaults: 'Restore default stocks ({n})',
+    btnResetAll: 'Reset to default 6',
+    presetsTitle: 'Quick-add popular DSE stocks',
+    presetLoaded: 'Loaded {ticker} below — check today’s price and click Add.',
     presetAdded: 'Added',
-    formTitle: 'Add Custom Stock (Manual Entry)',
+    formTitle: 'Add a stock manually',
     fTicker: 'Ticker *',
-    fName: 'Company Name (English) *',
-    fNameBn: 'Company Name (Bangla)',
+    fName: 'Company name *',
+    fNameBn: 'Bangla name (optional)',
     fSector: 'Sector',
-    fPrice: 'Current Price (৳) *',
-    fDay: 'Today Change (%)',
-    fWeek: '7 Days (%)',
-    fMonth: '1 Month (%)',
-    fQuarter: '3 Months (%)',
-    fYear: '1 Year (%)',
+    fPrice: 'Today’s price (৳) *',
     fTrend: 'Trend',
-    fSupport: 'Support / 1M Low (৳)',
-    fResistance: 'Resistance / 1M High (৳)',
-    fAddBtn: 'Add Stock to Watchlist',
-    formManualNotice: 'Manual stocks use the numbers you enter and are not auto-updated by daily data.json.',
-    errDuplicate: '"{ticker}" is already in your active watchlist.',
-    errIsRemovedDefault: '"{ticker}" is one of the default 6 stocks — click "Restore Removed Defaults" above to get live daily prices.',
-    errMissingRequired: 'Please enter a valid Ticker, Company Name, and Price greater than 0.',
-    okAdded: 'Added {ticker} to your watchlist.',
+    fOptionalSummary: 'Optional: add past % changes and price limits',
+    fDay: 'Today (%)',
+    fWeek: '7 days (%)',
+    fMonth: '1 month (%)',
+    fQuarter: '3 months (%)',
+    fYear: '1 year (%)',
+    fSupport: 'Low / Support (৳)',
+    fResistance: 'High / Resistance (৳)',
+    fAddBtn: 'Add stock',
+    formManualNotice: 'Manually added stocks keep the price you enter and do not auto-update daily.',
+    errDuplicate: '"{ticker}" is already in your list.',
+    errIsRemovedDefault: '"{ticker}" is one of the default 6 stocks — click "Restore default stocks" above.',
+    errMissingRequired: 'Please enter a ticker, company name, and a price above 0.',
+    okAdded: 'Added {ticker} to your list.',
     warnTitle: 'Please read',
     warnBody: 'The “what may happen next” prices are <b>guesses from past prices, not a promise</b>. Prices can go outside this range. Never invest money you need soon.',
     footerPrefix: 'Data: Dhaka Stock Exchange prices via AnalystBro.'
   },
   bn: {
-    pageTitle: 'ডিএসই শেয়ার বাজার — দৈনিক আপডেট ও কেনার পরিকল্পনা',
+    pageTitle: 'ডিএসই শেয়ার বাজার — সহজ আপডেট',
     hdrTitle: 'ডিএসই শেয়ার বাজার — সহজ আপডেট',
     hdrSub: '{n}টি শেয়ারের সহজ দৈনিক আপডেট। কোনো কঠিন শব্দ নেই।',
     loadingStatus: 'লোড হচ্ছে…',
-    loadingMsg: 'আজকের দাম আসছে…',
-    lastUpdated: 'সর্বশেষ আপডেট: {date}',
+    lastUpdated: 'আপডেট: {date}',
     loadFailedShort: 'লোড হয়নি',
     loadFailedTitle: 'দাম লোড করা যায়নি',
     loadFailedMsg: 'আজকের দাম লোড হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।',
     retry: 'আবার চেষ্টা করুন',
-    marketAria: 'পুরো বাজারের অবস্থা',
-    marketTitle: 'ডিএসইএক্স সূচক — পুরো বাজার',
-    marketBadge: 'বাজার: {trend}',
-    marketClose: 'সর্বশেষ ক্লোজ: {date}',
+    marketTitle: 'পুরো বাজার (DSEX)',
+    marketBadge: '{trend}',
+    marketClose: 'তারিখ: {date}',
     stat7d: '৭ দিন',
     stat1m: '১ মাস',
     stat3m: '৩ মাস',
     stat1y: '১ বছর',
-    howtoTitle: 'এই পেজটি যেভাবে পড়বেন',
-    howto1: '<b class="up">সবুজ (▲)</b> মানে দাম বেড়েছে। <b class="down">লাল (▼)</b> মানে দাম কমেছে।',
-    howto2: 'বারগুলো গত <b>৭ দিন, ১ মাস ও ৩ মাসের</b> দামের পরিবর্তন দেখায়।',
-    howto3: 'রেঞ্জ স্লাইডারে <b>আগামী ১ ও ৩ মাসের</b> কম, সাধারণ ও বেশি অনুমান দেখানো হয়েছে (<b>▼</b> = আজকের দাম)।',
-    howto4: 'নিচের <b>কেনার পরিকল্পনা</b> অংশে আপনার টাকার অঙ্ক লিখলে কয়টি শেয়ার কেনা উচিত তা দেখাবে, এবং চাইলে শেয়ার যোগ-বিয়োগ করতে পারবেন।',
+    howtoTitle: 'সহজে যেভাবে পড়বেন',
+    howto1: '<b class="up">সবুজ</b> মানে দাম বেড়েছে। <b class="down">লাল</b> মানে দাম কমেছে।',
+    howto2: 'বারগুলো দেখায় গত <b>৭ দিন, ১ মাস ও ৩ মাসে</b> দাম কতটুকু বদলেছে।',
+    howto3: 'নিচের রেঞ্জ লাইন দেখায় সামনে দাম কতদূর যেতে পারে; কালো বিন্দুটি আজকের দাম।',
     watchlistTitle: 'শেয়ার তালিকা ({n})',
     filterAll: 'সবগুলো',
-    filterUp: '▲ বাড়ছে',
-    filterDown: '▼ কমছে',
-    filterSideways: '● পাশাপাশি',
+    filterUp: 'বাড়ছে',
+    filterDown: 'কমছে',
+    filterSideways: 'পাশাপাশি',
+    allSectors: 'সব খাত',
     viewCards: 'কার্ড',
-    viewTable: 'টেবিল',
-    emptyStocks: 'আপনার তালিকায় এখন কোনো শেয়ার নেই। নিচের "শেয়ার তালিকা পরিবর্তন" খুলে মূল ৬টি শেয়ার ফিরিয়ে আনুন।',
+    viewTable: 'তালিকা',
+    emptyStocks: 'আপনার তালিকায় এখন কোনো শেয়ার নেই। নিচে "তালিকা পরিবর্তন" চেপে মূল ৬টি শেয়ার ফিরিয়ে আনুন।',
     todayWordUp: '▲ বেড়েছে',
     todayWordDown: '▼ কমেছে',
     todayWordFlat: '— একই আছে',
     todaySuffix: 'আজ',
-    keyTrend: 'ধারা',
-    key1y: '১ বছরে',
-    keySupport: 'নিচের সীমা',
-    keyResistance: 'উপরের সীমা',
-    priceChangeTitle: 'দামের পরিবর্তন',
+    trendLabel: 'ধারা:',
+    yearLabel: '১ বছরে:',
     lbl7d: '৭ দিন',
     lbl1m: '১ মাস',
     lbl3m: '৩ মাস',
     next1mTitle: 'আগামী ১ মাস',
     next3mTitle: 'আগামী ৩ মাস',
-    nowLabel: '▼ এখন: {price} ({pos})',
-    rangePct: 'রেঞ্জের {pct}%',
-    rangeBelowLow: 'সর্বনিম্নের নিচে',
-    rangeAboveHigh: 'সর্বোচ্চের উপরে',
+    usualNote: 'সাধারণত {price}-এর আশেপাশে',
     rangeLow: 'কম',
-    rangeUsual: 'সাধারণ',
     rangeHigh: 'বেশি',
     coreTag: 'মূল ৬টি',
     manualTag: 'হাতে যোগ করা',
@@ -1901,66 +1407,58 @@ var I18N = {
     tbl3m: '৩ মাস',
     tbl1y: '১ বছর',
     tblNext1m: 'আগামী ১ মাসের রেঞ্জ',
-    plannerTitle: 'আজ কোন শেয়ার কিনবেন — বিনিয়োগ পরিকল্পনা',
-    plannerSub: 'দামের ধারা, সাপোর্ট-রেজিস্ট্যান্স ও ১/৩ মাসের লক্ষ্যমাত্রা বিশ্লেষণ করে প্রতিটি শেয়ারকে ০–১০০ স্কোর দেওয়া হয়েছে। আপনার বাজেট লিখুন।',
-    budgetLabel: 'আপনার বিনিয়োগ বাজেট (টাকা ৳)',
-    budgetPlaceholder: 'যেমন: 50000',
-    quickLabel: 'সহজ বাছাই',
-    sumStocks: 'বাছাইকৃত শেয়ার',
-    sumInvested: 'মোট বিনিয়োগ',
-    sumLeftover: 'অবশিষ্ট টাকা',
-    sumTarget3m: '৩ মাসে সম্ভাব্য সাধারণ মূল্য',
-    tierStrongBuy: 'জোরালো কেনা',
+    plannerTitle: 'আজ কোন শেয়ার কিনবেন',
+    plannerSub: 'আপনি কত টাকা বিনিয়োগ করতে চান তা লিখুন। আমাদের দৈনিক অ্যালগরিদম দামের ধারা ও নিরাপত্তা যাচাই করে কয়টি করে শেয়ার কেনা যায় তা বলে দেবে।',
+    budgetLabel: 'আপনি কত টাকা বিনিয়োগ করতে চান? (৳)',
+    budgetPlaceholder: '50000',
+    sumLine: '{budget} বাজেটে <b>{count}টি</b> শেয়ারে মোট <b>{invested}</b> বিনিয়োগ করা যায় (হাতে থাকবে <b>{leftover}</b>)।',
+    sumLine3m: '৩ মাসে আনুমানিক সাধারণ মূল্য: <b>{val}</b> ({pct})।',
+    tierStrongBuy: 'ভালো কেনার সুযোগ',
     tierBuy: 'কেনা যায়',
     tierHold: 'নজরে রাখুন',
     tierAvoid: 'এড়িয়ে চলুন',
-    colRank: 'ক্রম',
-    colAction: 'পরামর্শ',
-    colScore: 'স্কোর',
-    colShares: 'শেয়ার সংখ্যা',
-    colCost: 'মোট খরচ',
-    colWeight: 'বিনিয়োগ %',
-    colWhy: 'কেন এই বাছাই',
+    buySharesAction: '{shares} কিনুন',
     sharesUnit: '{n}টি শেয়ার',
     sharesOne: '১টি শেয়ার',
-    allScoresTitle: 'সব তালিকাভুক্ত শেয়ারের দৈনিক অ্যালগরিদম স্কোর',
-    msgInvalidBudget: 'শেয়ার সংখ্যা হিসাব করতে ৳০-এর বেশি বিনিয়োগের অঙ্ক লিখুন (অথবা উপরের বাটনে চাপ দিন)।',
-    msgBudgetTooLarge: 'দয়া করে সর্বোচ্চ ৳১০,০০,০০,০০০ (১০ কোটি) টাকার মধ্যে বাজেট লিখুন।',
+    scoreLabel: 'স্কোর {score}/১০০',
+    seeAllScores: 'সব {n}টি শেয়ারের আজকের স্কোর দেখুন',
+    msgInvalidBudget: 'হিসাব দেখতে ৳০-এর বেশি টাকা লিখুন অথবা উপরের একটি বাটনে চাপ দিন।',
+    msgBudgetTooLarge: 'দয়া করে সর্বোচ্চ ৳১০,০০,০০,০০০-এর মধ্যে বাজেট লিখুন।',
     msgBudgetSmall: 'আপনার বাজেট ({budget}) সবচেয়ে কম দামের শেয়ারের চেয়েও কম ({min})। অন্তত ১টি শেয়ার কিনতে বাজেট বাড়ান।',
-    msgNoStocks: 'বিশ্লেষণ করার মতো কোনো শেয়ার নেই। নিচে থেকে মূল ৬টি শেয়ার ফিরিয়ে আনুন বা নতুন শেয়ার যোগ করুন।',
-    msgNoBuySignals: 'আজ কোনো শেয়ার ৬০+ কেনার স্কোরে পৌঁছেনি। সতর্কতার সাথে শীর্ষ "নজরে রাখুন" শেয়ারগুলো দেখানো হলো — বাজার স্থির হওয়া পর্যন্ত অপেক্ষা করা নিরাপদ।',
-    msgAllAvoid: 'আজ সবগুলো সক্রিয় শেয়ারের স্কোর কম। আপাতত নগদ টাকা হাতে রাখা নিরাপদ হতে পারে।',
-    msgSingleStockWarn: 'আজ মাত্র ১টি শেয়ার কেনার উপযুক্ত হয়েছে, তাই পুরো বিনিয়োগ ১টি শেয়ারে দেখানো হয়েছে।',
-    plannerDisclaimer: 'অ্যালগরিদম নোট: এটি শুধুমাত্র আগের দামের ধারা ও সাপোর্ট-রেজিস্ট্যান্স ভিত্তিক স্বয়ংক্রিয় হিসাব — ব্যক্তিগত বিনিয়োগ পরামর্শ নয়।',
-    manageTitle: 'শেয়ার তালিকা পরিবর্তন ({active}টি সক্রিয়)',
-    manageSub: 'নতুন সব ব্যবহারকারীর জন্য সেরা মূল ৬টি শেয়ার সবসময় ডিফল্ট থাকবে। আপনি নিজের দেখার জন্য শেয়ার যোগ বা বাদ দিতে পারবেন।',
-    manageShow: 'শেয়ার যোগ / বাদ দিন',
+    msgNoStocks: 'হিসাব করার মতো কোনো শেয়ার নেই। নিচে থেকে মূল ৬টি শেয়ার ফিরিয়ে আনুন।',
+    msgNoBuySignals: 'আজ কোনো শেয়ার কেনার মতো যথেষ্ট স্কোর পায়নি। নিচে অপেক্ষাকৃত নিরাপদ শেয়ারগুলো দেখানো হলো — আপাতত অপেক্ষা করা ভালো হতে পারে।',
+    msgAllAvoid: 'আজ সবগুলো শেয়ারের স্কোর কম। আপাতত নগদ টাকা হাতে রাখা নিরাপদ হতে পারে।',
+    plannerDisclaimer: 'এটি শুধুমাত্র দামের হিসাব থেকে তৈরি স্বয়ংক্রিয় পরামর্শ — ব্যক্তিগত আর্থিক পরামর্শ নয়।',
+    manageTitle: 'আপনার শেয়ার তালিকা পরিবর্তন ({active}টি চালু)',
+    manageSub: 'মূল ৬টি সেরা শেয়ার সবার জন্য ডিফল্ট হিসেবে থাকবে। চাইলে নিজের দেখার জন্য শেয়ার যোগ বা বাদ দিতে পারেন।',
+    manageShow: 'তালিকা পরিবর্তন',
     manageHide: 'বন্ধ করুন',
     btnRemove: 'বাদ দিন',
-    btnRestoreDefaults: 'বাদ দেওয়া ডিফল্ট ফিরিয়ে আনুন ({n})',
+    btnRestoreDefaults: 'মূল শেয়ার ফিরিয়ে আনুন ({n})',
     btnResetAll: 'মূল ৬টিতে ফিরে যান',
-    presetsTitle: 'জনপ্রিয় DSE শেয়ার দ্রুত বাছাই (নিচের ফর্মে দাম যাচাই করে যোগ করুন)',
-    presetLoaded: 'নিচের ফর্মে {ticker} লোড হয়েছে — আজকের DSE দাম যাচাই/সংশোধন করে যোগ করুন।',
-    presetAdded: 'যোগ করা আছে',
-    formTitle: 'নিজে নতুন শেয়ার যোগ করুন (ম্যানুয়াল এন্ট্রি)',
+    presetsTitle: 'জনপ্রিয় DSE শেয়ার দ্রুত যোগ করুন',
+    presetLoaded: 'নিচে {ticker} লোড হয়েছে — আজকের দাম দেখে "যোগ করুন" চাপুন।',
+    presetAdded: 'যোগ আছে',
+    formTitle: 'নিজে নতুন শেয়ার যোগ করুন',
     fTicker: 'টিকার / কোড *',
     fName: 'কোম্পানির নাম (ইংরেজি) *',
     fNameBn: 'কোম্পানির নাম (বাংলা)',
     fSector: 'খাত (সেক্টর)',
-    fPrice: 'বর্তমান দাম (৳) *',
-    fDay: 'আজকের পরিবর্তন (%)',
-    fWeek: '৭ দিনের (%)',
-    fMonth: '১ মাসের (%)',
-    fQuarter: '৩ মাসের (%)',
-    fYear: '১ বছরের (%)',
+    fPrice: 'আজকের দাম (৳) *',
     fTrend: 'ধারা',
-    fSupport: 'নিচের সীমা / ১ মাসের কম (৳)',
-    fResistance: 'উপরের সীমা / ১ মাসের বেশি (৳)',
-    fAddBtn: 'তালিকায় যোগ করুন',
-    formManualNotice: 'হাতে যোগ করা শেয়ারের দাম আপনার দেওয়া তথ্যের ওপর নির্ভর করে; দৈনিক data.json থেকে স্বয়ংক্রিয়ভাবে বদলায় না।',
+    fOptionalSummary: 'ঐচ্ছিক: আগের % পরিবর্তন ও সীমা যোগ করুন',
+    fDay: 'আজ (%)',
+    fWeek: '৭ দিন (%)',
+    fMonth: '১ মাস (%)',
+    fQuarter: '৩ মাস (%)',
+    fYear: '১ বছর (%)',
+    fSupport: 'নিচের সীমা (৳)',
+    fResistance: 'উপরের সীমা (৳)',
+    fAddBtn: 'শেয়ার যোগ করুন',
+    formManualNotice: 'হাতে যোগ করা শেয়ারের দাম স্বয়ংক্রিয়ভাবে বদলায় না।',
     errDuplicate: '"{ticker}" ইতিমধ্যেই আপনার তালিকায় আছে।',
-    errIsRemovedDefault: '"{ticker}" মূল ৬টি শেয়ারের একটি — লাইভ দাম পেতে উপরের "বাদ দেওয়া ডিফল্ট ফিরিয়ে আনুন" বাটনে চাপ দিন।',
-    errMissingRequired: 'দয়া করে সঠিক টিকার কোড, কোম্পানির নাম এবং ০-এর বেশি দাম লিখুন।',
+    errIsRemovedDefault: '"{ticker}" মূল ৬টি শেয়ারের একটি — উপরের "মূল শেয়ার ফিরিয়ে আনুন" বাটনে চাপ দিন।',
+    errMissingRequired: 'দয়া করে টিকার কোড, কোম্পানির নাম ও ০-এর বেশি দাম লিখুন।',
     okAdded: '{ticker} আপনার তালিকায় যোগ করা হয়েছে।',
     warnTitle: 'দয়া করে পড়ুন',
     warnBody: '“সামনে কী হতে পারে” অংশের দামগুলো <b>আগের দামের ওপর ভিত্তি করে অনুমান মাত্র, কোনো নিশ্চয়তা নয়</b>। দাম এই সীমার বাইরেও যেতে পারে। যে টাকা শিগগিরই দরকার হবে, তা বিনিয়োগ করবেন না।',
@@ -1998,7 +1496,6 @@ function trMarketPlain(m) {
   return 'বাজার এখন পাশাপাশি চলছে — স্পষ্টভাবে বাড়ছেও না, কমছেও না।';
 }
 
-/* Popular DSE blue-chip quick-fill presets (manual reference prices; user edits/confirms before adding) */
 var DSE_PRESETS = [
   { ticker: 'CITYBANK', name: 'City Bank PLC', nameBn: 'সিটি ব্যাংক', sector: 'Bank', price: 22.80, support: 21.50, resistance: 24.40, trend: 'Up', week: 0.88, month: 4.59, quarter: 8.57, year: 18.20 },
   { ticker: 'BATBC', name: 'British American Tobacco BD', nameBn: 'ব্রিটিশ আমেরিকান টোব্যাকো', sector: 'Food & Allied', price: 376.00, support: 362.00, resistance: 395.00, trend: 'Sideways', week: -0.45, month: 1.90, quarter: -2.10, year: -8.50 },
@@ -2011,7 +1508,7 @@ var DSE_PRESETS = [
 ];
 
 /* =========================================================
-   PRESERVED PUBLIC FUNCTIONS & HARDENED UTILITIES
+   PRESERVED PUBLIC FUNCTIONS
    ========================================================= */
 function tk(n) {
   var num = Number(n);
@@ -2034,9 +1531,9 @@ function pc(v) {
 function cls(v) { return v > 0 ? 'up' : (v < 0 ? 'down' : 'flat'); }
 
 function word(v) {
-  if (v > 0) return t('todayWordUp') || '▲ Up / বেড়েছে';
-  if (v < 0) return t('todayWordDown') || '▼ Down / কমেছে';
-  return t('todayWordFlat') || '— Same / একই';
+  if (v > 0) return t('todayWordUp');
+  if (v < 0) return t('todayWordDown');
+  return t('todayWordFlat');
 }
 
 function dirIcon(v) {
@@ -2066,29 +1563,22 @@ function rangeBlock(title, r, price) {
   if (!r || !Number.isFinite(Number(r.low)) || !Number.isFinite(Number(r.high))) return '';
   var low = Number(r.low), usual = Number.isFinite(Number(r.usual)) ? Number(r.usual) : (low + Number(r.high)) / 2, high = Number(r.high), cur = Number(price);
   var span = high - low;
-  var pos = span > 0 ? Math.max(0, Math.min(100, ((cur - low) / span) * 100)) : 50;
-  var uPos = span > 0 ? Math.max(0, Math.min(100, ((usual - low) / span) * 100)) : 50;
-
-  var posText = t('rangePct', { pct: locNum(Math.round(pos)) });
-  if (cur < low) posText = t('rangeBelowLow');
-  else if (cur > high) posText = t('rangeAboveHigh');
+  var pos = span > 0 ? clamp(((cur - low) / span) * 100, 0, 100) : 50;
 
   return '<div class="range">' +
-    '<div class="range-top"><b>' + title + '</b><span class="range-pos-note">' + t('nowLabel', { price: tk(cur), pos: posText }) + '</span></div>' +
-    '<div class="range-slider" aria-hidden="true">' +
-      '<div class="range-needle" style="left:' + pos.toFixed(1) + '%"></div>' +
-      '<div class="range-track"><div class="range-usual-tick" style="left:' + uPos.toFixed(1) + '%"></div></div>' +
+    '<div class="range-top"><b>' + title + '</b><span class="range-usual-note">' + t('usualNote', { price: tk(usual) }) + '</span></div>' +
+    '<div class="range-bar-wrap" aria-hidden="true">' +
+      '<div class="range-dot" style="left:' + pos.toFixed(1) + '%"></div>' +
     '</div>' +
-    '<div class="range-grid">' +
-      '<div class="range-cell"><span class="range-lbl">' + t('rangeLow') + '</span><span class="range-val">' + tk(low) + '</span></div>' +
-      '<div class="range-cell"><span class="range-lbl">' + t('rangeUsual') + '</span><span class="range-val">' + tk(usual) + '</span></div>' +
-      '<div class="range-cell"><span class="range-lbl">' + t('rangeHigh') + '</span><span class="range-val">' + tk(high) + '</span></div>' +
+    '<div class="range-endpoints">' +
+      '<span>' + t('rangeLow') + ': <span class="range-val">' + tk(low) + '</span></span>' +
+      '<span>' + t('rangeHigh') + ': <span class="range-val">' + tk(high) + '</span></span>' +
     '</div>' +
   '</div>';
 }
 
 /* =========================================================
-   QUANTITATIVE DAILY BUY-SCORING & ALLOCATION ENGINE
+   QUANTITATIVE DAILY BUY-SCORING & ALLOCATION ALGORITHM
    ========================================================= */
 function scoreStock(s, market) {
   var price = Number(s.price);
@@ -2108,7 +1598,7 @@ function scoreStock(s, market) {
   var mQuarter = market && Number.isFinite(Number(market.quarter)) ? Number(market.quarter) : 0;
   var mYear = market && Number.isFinite(Number(market.year)) ? Number(market.year) : 0;
 
-  /* Pillar 1: Risk/Reward & Margin of Safety (0-40) */
+  /* 1. Risk/Reward & Safety Margin (0-40) */
   var srScore = 0;
   if (posSR <= 0.20) srScore = 15;
   else if (posSR <= 0.85) srScore = 15 * (1 - (posSR - 0.20) / 0.80);
@@ -2122,7 +1612,7 @@ function scoreStock(s, market) {
   var dnContain = 7 * clamp((12 - dn3m) / 8, 0, 1);
   var p1 = srScore + rrScore + dnContain;
 
-  /* Pillar 2: Multi-Timeframe Momentum & Trend Quality (0-35) */
+  /* 2. Multi-Timeframe Momentum & Trend (0-35) */
   var trendScore = s.trend === 'Up' ? 9 : (s.trend === 'Sideways' ? 4 : 0);
   if (s.quarter > mQuarter) trendScore += 2;
   if (s.week > 0 && s.month > 0 && s.quarter > 0 && s.year > 0) trendScore += 2;
@@ -2134,17 +1624,15 @@ function scoreStock(s, market) {
   var mScore = clamp((s.month + 2) / 9, 0, 1) * 6;
   var p2 = trendScore + yrScore + qScore + mScore;
 
-  /* Pillar 3: Expected 1M & 3M Upside (0-25) */
+  /* 3. Expected 1M & 3M Upside (0-25) */
   var u3mUsualPts = up3mU <= 0 ? clamp(3 + up3mU * 1.5, 0, 3) : clamp(3 + up3mU * 1.5, 3, 12);
   var u3mHighPts = clamp(up3mH / 18, 0, 1) * 7;
   var u1mPts = clamp((0.5 * up1mU + 0.5 * up1mH) / 5, 0, 1) * 6;
   var p3 = u3mUsualPts + u3mHighPts + u1mPts;
 
-  /* Defensive Guardrails */
+  /* Guardrails */
   var adj = 0;
-  if (posSR >= 0.85) {
-    adj -= clamp((posSR - 0.85) / 0.15, 0, 1) * 10 + (posSR > 1 ? 4 : 0);
-  }
+  if (posSR >= 0.85) adj -= clamp((posSR - 0.85) / 0.15, 0, 1) * 10 + (posSR > 1 ? 4 : 0);
   if (s.dayChange > 4 || s.week > 8) adj -= 6;
   var isHealthyDip = s.quarter > 3 && s.year > 10 && s.week < 0 && s.week >= -6 && posSR < 0.70;
   if (isHealthyDip) adj += 3;
@@ -2152,49 +1640,26 @@ function scoreStock(s, market) {
   if (s.quarter < 0 && s.year < mYear - 10) adj -= 5;
 
   var score = clamp(Math.round(p1 + p2 + p3 + adj), 0, 100);
-
   var tier = 'avoid';
   if (score >= 75 && posSR < 0.85 && s.trend !== 'Down' && up3mU > 0) tier = 'strong_buy';
   else if (score >= 60 && posSR < 0.90 && s.trend !== 'Down') tier = 'buy';
   else if (score >= 45) tier = 'hold';
 
-  /* Bilingual data-driven reasoning bullets */
-  var srPctText = locNum(Math.round(clamp(posSR * 100, 0, 100))) + '%';
-  var up3mHighStr = locNum((up3mH >= 0 ? '+' : '') + up3mH.toFixed(1) + '%');
-  var dn3mStr = locNum('-' + dn3m.toFixed(1) + '%');
-  var up3mUStr = locNum((up3mU >= 0 ? '+' : '') + up3mU.toFixed(1) + '%');
-
-  var reasonsEn = [];
-  var reasonsBn = [];
-
-  if (posSR >= 0.85) {
-    reasonsEn.push('Near resistance ceiling (' + Math.round(posSR * 100) + '% of S/R ' + tk(sup) + '–' + tk(res) + '); limited room before pullback.');
-    reasonsBn.push('দাম উপরের রেজিস্ট্যান্সের কাছাকাছি (' + srPctText + '); নতুন করে কেনার আগে সতর্ক থাকা ভালো।');
+  /* Single clear, friendly reason per stock */
+  var reasonEn = '';
+  var reasonBn = '';
+  if (tier === 'strong_buy') {
+    reasonEn = 'Strong upward trend (' + pc(s.quarter) + ' in 3M, ' + pc(s.year) + ' in 1Y) with good room to grow toward ' + tk(s.next3m.usual) + '–' + tk(s.next3m.high) + '.';
+    reasonBn = 'গত ৩ মাসে ' + pc(s.quarter) + ' ও ১ বছরে ' + pc(s.year) + ' বেড়ে শক্তিশালী ধারায় আছে; সামনে ' + tk(s.next3m.usual) + '–' + tk(s.next3m.high) + ' পর্যন্ত যাওয়ার সম্ভাবনা।';
+  } else if (tier === 'buy') {
+    reasonEn = 'Steady upward price move across 1M, 3M & 1Y with relatively low downside risk.';
+    reasonBn = '১ মাস, ৩ মাস ও ১ বছর — সবসময়ই স্থিরভাবে দাম বেড়েছে এবং নিচে নামার ঝুঁকি তুলনামূলক কম।';
+  } else if (tier === 'hold') {
+    reasonEn = 'Mixed signals — better to watch or wait for a clearer trend before putting in large money.';
+    reasonBn = 'মিশ্র অবস্থা — এখনই বড় টাকা না লাগিয়ে একটু নজর রাখা ভালো।';
   } else {
-    reasonsEn.push('At ' + Math.round(posSR * 100) + '% of Support–Resistance; 3M upside ' + (up3mH >= 0 ? '+' : '') + up3mH.toFixed(1) + '% vs -' + dn3m.toFixed(1) + '% downside.');
-    reasonsBn.push('সাপোর্ট–রেজিস্ট্যান্সের ' + srPctText + ' অবস্থানে; ৩ মাসে সম্ভাব্য লাভ ' + up3mHighStr + ' বনাম ঝুঁকি ' + dn3mStr + '।');
-  }
-
-  if (s.week > 0 && s.month > 0 && s.quarter > 0 && s.year > 0) {
-    reasonsEn.push('Consistent upward momentum across all 4 horizons (1W, 1M, 3M, 1Y) in an Up trend.');
-    reasonsBn.push('গত ৭ দিন, ১ মাস, ৩ মাস ও ১ বছর — সব সময়সীমাতেই ইতিবাচক ও শক্তিশালী ধারা।');
-  } else if (isHealthyDip) {
-    reasonsEn.push('Strong 3M (+' + s.quarter.toFixed(1) + '%) & 1Y (+' + s.year.toFixed(1) + '%) trend with a mild weekly dip — favorable entry.');
-    reasonsBn.push('৩ মাস ও ১ বছরে শক্তিশালী বৃদ্ধি, সাথে সামান্য সাপ্তাহিক পতন — ভালো এন্ট্রি পয়েন্ট।');
-  } else if (s.quarter < 0 || s.year < 0) {
-    reasonsEn.push('Mixed/lagging medium-term trend (3M ' + s.quarter.toFixed(1) + '%, 1Y ' + s.year.toFixed(1) + '% vs DSEX).');
-    reasonsBn.push('মধ্যমেয়াদি ধারা দুর্বল (৩ মাস ' + locNum(s.quarter.toFixed(1)) + '%, ১ বছর ' + locNum(s.year.toFixed(1)) + '%)।');
-  } else {
-    reasonsEn.push('Trend is ' + s.trend + ' with 1M ' + (s.month >= 0 ? '+' : '') + s.month.toFixed(1) + '% and 1Y ' + (s.year >= 0 ? '+' : '') + s.year.toFixed(1) + '%.');
-    reasonsBn.push('ধারা ' + trTrend(s.trend, s.trendBn) + '; ১ মাসে ' + locNum(s.month.toFixed(1)) + '% ও ১ বছরে ' + locNum(s.year.toFixed(1)) + '%।');
-  }
-
-  if (up3mU > 0) {
-    reasonsEn.push('Next 3M usual target (' + '৳' + s.next3m.usual.toFixed(2) + ') implies +' + up3mU.toFixed(1) + '% expected upside.');
-    reasonsBn.push('আগামী ৩ মাসের সাধারণ লক্ষ্যমাত্রা (' + tk(s.next3m.usual) + ') অনুযায়ী ' + up3mUStr + ' বৃদ্ধির সম্ভাবনা।');
-  } else {
-    reasonsEn.push('Next 3M usual midpoint (' + '৳' + s.next3m.usual.toFixed(2) + ') is slightly below today’s price (' + up3mU.toFixed(1) + '%).');
-    reasonsBn.push('আগামী ৩ মাসের সাধারণ গড় (' + tk(s.next3m.usual) + ') বর্তমান দামের চেয়ে সামান্য নিচে (' + up3mUStr + ')।');
+    reasonEn = 'Weak recent momentum and higher downside risk right now.';
+    reasonBn = 'সাম্প্রতিক ধারা দুর্বল এবং নিচে নামার ঝুঁকি বেশি।';
   }
 
   return {
@@ -2203,8 +1668,8 @@ function scoreStock(s, market) {
     tier: tier,
     posSR: posSR,
     up3mU: up3mU,
-    reasonsEn: reasonsEn,
-    reasonsBn: reasonsBn
+    reasonEn: reasonEn,
+    reasonBn: reasonBn
   };
 }
 
@@ -2245,10 +1710,7 @@ function allocateBudget(scoredList, budget) {
     return { status: 'budget_too_small', minPrice: minPrice, allocations: [], totalInvested: 0, remainingCash: budget, exp1m: 0, exp3m: 0 };
   }
 
-  /* Filter out candidates whose single share exceeds budget so weights redistribute to affordable picks */
-  var affordable = candidates.filter(function(c) { return c.stock.price <= budget; });
-  candidates = affordable;
-
+  candidates = candidates.filter(function(c) { return c.stock.price <= budget; });
   var n = candidates.length;
   var sectorCounts = {};
   candidates.forEach(function(c) {
@@ -2260,7 +1722,6 @@ function allocateBudget(scoredList, budget) {
     var sec = c.stock.sector || 'Other';
     return Math.pow(Math.max(10, c.score - 35), 1.35) / Math.sqrt(sectorCounts[sec]);
   });
-
   var sumW = rawW.reduce(function(acc, w) { return acc + w; }, 0);
   var weights = rawW.map(function(w) { return w / sumW; });
 
@@ -2268,11 +1729,8 @@ function allocateBudget(scoredList, budget) {
   var uniqueSectors = Object.keys(sectorCounts).length;
   var maxSectorCap = uniqueSectors >= 2 ? 0.65 : 1.0;
 
-  /* Iterative water-filling cap projection */
   for (var iter = 0; iter < 20; iter++) {
-    var changed = false;
-    var excess = 0;
-    var uncappedIdx = [];
+    var changed = false, excess = 0, uncappedIdx = [];
     for (var i = 0; i < n; i++) {
       if (weights[i] > maxStockCap + 1e-6) {
         excess += weights[i] - maxStockCap;
@@ -2288,7 +1746,6 @@ function allocateBudget(scoredList, budget) {
         weights[idx] += uSum > 0 ? excess * (weights[idx] / uSum) : excess / uncappedIdx.length;
       });
     }
-
     if (maxSectorCap < 1.0) {
       var secTotals = {};
       candidates.forEach(function(c, idx) {
@@ -2301,11 +1758,8 @@ function allocateBudget(scoredList, budget) {
           var scale = maxSectorCap / secTotals[sec];
           var otherIdx = [];
           candidates.forEach(function(c, idx) {
-            if ((c.stock.sector || 'Other') === sec) {
-              weights[idx] *= scale;
-            } else if (weights[idx] < maxStockCap - 1e-6) {
-              otherIdx.push(idx);
-            }
+            if ((c.stock.sector || 'Other') === sec) weights[idx] *= scale;
+            else if (weights[idx] < maxStockCap - 1e-6) otherIdx.push(idx);
           });
           var oSum = otherIdx.reduce(function(acc, idx) { return acc + weights[idx]; }, 0);
           if (otherIdx.length > 0) {
@@ -2320,41 +1774,26 @@ function allocateBudget(scoredList, budget) {
     if (!changed) break;
   }
 
-  /* Initial whole-share conversion */
   var allocs = candidates.map(function(c, idx) {
     var targetAmt = budget * weights[idx];
     var shares = Math.floor(targetAmt / c.stock.price);
-    return {
-      item: c,
-      targetAmt: targetAmt,
-      shares: shares,
-      cost: shares * c.stock.price
-    };
+    return { item: c, targetAmt: targetAmt, shares: shares, cost: shares * c.stock.price };
   });
 
   var totalInvested = allocs.reduce(function(acc, a) { return acc + a.cost; }, 0);
   var remainingCash = budget - totalInvested;
 
-  /* Greedy remainder pass to deploy leftover cash responsibly */
   for (var guard = 0; guard < 200; guard++) {
-    var affordableAllocs = allocs.filter(function(a) {
-      return a.item.stock.price <= remainingCash + 1e-9;
-    });
+    var affordableAllocs = allocs.filter(function(a) { return a.item.stock.price <= remainingCash + 1e-9; });
     if (affordableAllocs.length === 0) break;
-
-    var withinCap = affordableAllocs.filter(function(a) {
-      return n === 1 || ((a.cost + a.item.stock.price) / budget) <= (maxStockCap + 0.08);
-    });
+    var withinCap = affordableAllocs.filter(function(a) { return n === 1 || ((a.cost + a.item.stock.price) / budget) <= (maxStockCap + 0.08); });
     var pool = withinCap.length > 0 ? withinCap : affordableAllocs;
-
     pool.sort(function(a, b) {
-      var defA = a.targetAmt - a.cost;
-      var defB = b.targetAmt - b.cost;
+      var defA = a.targetAmt - a.cost, defB = b.targetAmt - b.cost;
       if ((defA > 0) !== (defB > 0)) return defB > 0 ? 1 : -1;
       if (Math.abs(defB - defA) > 1) return defB - defA;
       return b.item.score - a.item.score;
     });
-
     var pick = pool[0];
     pick.shares += 1;
     pick.cost = pick.shares * pick.item.stock.price;
@@ -2378,7 +1817,6 @@ function allocateBudget(scoredList, budget) {
 
   return {
     status: status,
-    singleStockWarn: finalAllocs.length === 1,
     allocations: finalAllocs,
     totalInvested: totalInvested,
     remainingCash: Math.max(0, remainingCash),
@@ -2388,21 +1826,19 @@ function allocateBudget(scoredList, budget) {
 }
 
 function tierBadgeHtml(tier) {
-  if (tier === 'strong_buy') return '<span class="pill strong">▲ ' + t('tierStrongBuy') + '</span>';
-  if (tier === 'buy') return '<span class="pill up">▲ ' + t('tierBuy') + '</span>';
-  if (tier === 'hold') return '<span class="pill warn">● ' + t('tierHold') + '</span>';
-  return '<span class="pill down">▼ ' + t('tierAvoid') + '</span>';
+  if (tier === 'strong_buy') return '<span class="pill strong">' + t('tierStrongBuy') + '</span>';
+  if (tier === 'buy') return '<span class="pill up">' + t('tierBuy') + '</span>';
+  if (tier === 'hold') return '<span class="pill warn">' + t('tierHold') + '</span>';
+  return '<span class="pill down">' + t('tierAvoid') + '</span>';
 }
 
 /* =========================================================
-   EFFECTIVE WATCHLIST & STOCK MANAGEMENT
+   EFFECTIVE WATCHLIST & ADVISOR OUTPUT
    ========================================================= */
 function buildEffectiveStocks(d) {
   var removedSet = {};
   state.removedDefaults.forEach(function(tkStr) { removedSet[tkStr] = true; });
-
-  var list = [];
-  var activeTickers = {};
+  var list = [], activeTickers = {};
 
   (d && d.stocks ? d.stocks : []).forEach(function(s) {
     var code = normalizeTicker(s.ticker);
@@ -2435,105 +1871,66 @@ function renderAdvisorOutput(scoredList) {
   var html = '';
 
   if (res.status === 'no_stocks') {
-    html += '<div class="planner-notice">' + t('msgNoStocks') + '</div>';
+    html += '<p class="plan-headline warn">' + t('msgNoStocks') + '</p>';
   } else if (res.status === 'invalid_budget') {
-    html += '<div class="planner-notice info">' + t('msgInvalidBudget') + '</div>';
+    html += '<p class="plan-headline">' + t('msgInvalidBudget') + '</p>';
   } else if (res.status === 'budget_too_large') {
-    html += '<div class="planner-notice">' + t('msgBudgetTooLarge') + '</div>';
+    html += '<p class="plan-headline warn">' + t('msgBudgetTooLarge') + '</p>';
   } else if (res.status === 'budget_too_small') {
-    html += '<div class="planner-notice">' + t('msgBudgetSmall', { budget: tk(budget), min: tk(res.minPrice) }) + '</div>';
+    html += '<p class="plan-headline warn">' + t('msgBudgetSmall', { budget: tk(budget), min: tk(res.minPrice) }) + '</p>';
   } else if (res.status === 'all_avoid') {
-    html += '<div class="planner-notice">' + t('msgAllAvoid') + '</div>';
+    html += '<p class="plan-headline warn">' + t('msgAllAvoid') + '</p>';
   } else {
-    if (res.status === 'fallback_watch') {
-      html += '<div class="planner-notice">' + t('msgNoBuySignals') + '</div>';
-    } else if (res.singleStockWarn) {
-      html += '<div class="planner-notice info">' + t('msgSingleStockWarn') + '</div>';
-    }
-
     var gain3mPct = res.totalInvested > 0 ? ((res.exp3m - res.totalInvested) / res.totalInvested) * 100 : 0;
-
-    html += '<div class="planner-summary">' +
-      '<div class="stat-tile"><span class="stat-lbl">' + t('sumStocks') + '</span><span class="stat-val">' + locNum(res.allocations.length) + '</span></div>' +
-      '<div class="stat-tile"><span class="stat-lbl">' + t('sumInvested') + '</span><span class="stat-val">' + tk(res.totalInvested) + '</span></div>' +
-      '<div class="stat-tile"><span class="stat-lbl">' + t('sumLeftover') + '</span><span class="stat-val">' + tk(res.remainingCash) + '</span></div>' +
-      '<div class="stat-tile"><span class="stat-lbl">' + t('sumTarget3m') + '</span><span class="stat-val ' + cls(gain3mPct) + '">' + tk(res.exp3m) + ' (' + pc(gain3mPct) + ')</span></div>' +
+    if (res.status === 'fallback_watch') {
+      html += '<p class="plan-headline warn">' + t('msgNoBuySignals') + '</p>';
+    }
+    html += '<div class="plan-headline">' +
+      t('sumLine', {
+        budget: tkWhole(budget),
+        invested: tk(res.totalInvested),
+        count: locNum(res.allocations.length),
+        leftover: tk(res.remainingCash)
+      }) +
+      '<div class="muted" style="margin-top:4px;">' + t('sumLine3m', { val: tk(res.exp3m), pct: '<span class="' + cls(gain3mPct) + '">' + pc(gain3mPct) + '</span>' }) + '</div>' +
     '</div>';
 
-    /* Mobile Allocation Cards */
-    html += '<div class="alloc-cards">';
+    html += '<div class="plan-list">';
     res.allocations.forEach(function(a, idx) {
       var st = a.item.stock;
-      var reasons = state.lang === 'bn' ? a.item.reasonsBn : a.item.reasonsEn;
       var shLabel = a.shares === 1 ? t('sharesOne') : t('sharesUnit', { n: locNum(a.shares.toLocaleString('en-IN')) });
-      html += '<div class="alloc-card">' +
-        '<div class="alloc-top">' +
-          '<div class="alloc-id">' +
-            '<span class="rank-chip">#' + locNum(idx + 1) + '</span>' +
-            '<span class="ticker-badge">' + escHtml(st.ticker) + '</span>' +
-            '<strong>' + escHtml(state.lang === 'bn' ? (st.nameBn || st.name) : st.name) + '</strong>' +
-          '</div>' +
-          '<div class="alloc-badges">' +
+      var reason = state.lang === 'bn' ? a.item.reasonBn : a.item.reasonEn;
+      var displayName = state.lang === 'bn' ? (st.nameBn || st.name) : st.name;
+
+      html += '<div class="plan-row">' +
+        '<div class="plan-row-top">' +
+          '<div>' +
+            '<span class="plan-stock-name">' + locNum(idx + 1) + '. ' + escHtml(displayName) + '</span>' +
+            '<span class="ticker-inline">' + escHtml(st.ticker) + ' · ' + tk(st.price) + '</span> ' +
             tierBadgeHtml(a.item.tier) +
-            '<span class="score-chip">' + locNum(a.item.score) + '/' + locNum(100) + '</span>' +
           '</div>' +
+          '<div class="plan-buy-qty">' + t('buySharesAction', { shares: shLabel }) + ' <span class="muted" style="font-weight:500;">(' + tk(a.cost) + ')</span></div>' +
         '</div>' +
-        '<div class="alloc-metrics">' +
-          '<div class="range-cell"><span class="range-lbl">' + t('colShares') + '</span><span class="range-val">' + shLabel + '</span></div>' +
-          '<div class="range-cell"><span class="range-lbl">' + t('colCost') + '</span><span class="range-val">' + tk(a.cost) + '</span></div>' +
-          '<div class="range-cell"><span class="range-lbl">' + t('colWeight') + '</span><span class="range-val">' + locNum(a.weightPct.toFixed(1) + '%') + '</span></div>' +
-        '</div>' +
-        '<ul class="alloc-reasons">' + reasons.map(function(r) { return '<li>' + escHtml(r) + '</li>'; }).join('') + '</ul>' +
+        '<p class="plan-reason">' + escHtml(reason) + ' <span class="muted">(' + t('scoreLabel', { score: locNum(a.item.score) }) + ')</span></p>' +
       '</div>';
     });
     html += '</div>';
-
-    /* Desktop Allocation Table */
-    html += '<div class="alloc-table-wrap">' +
-      '<table class="alloc-tbl">' +
-        '<thead><tr>' +
-          '<th>' + t('colRank') + '</th>' +
-          '<th>' + t('tblStock') + '</th>' +
-          '<th>' + t('colAction') + '</th>' +
-          '<th class="num-col">' + t('colScore') + '</th>' +
-          '<th class="num-col">' + t('colShares') + '</th>' +
-          '<th class="num-col">' + t('colCost') + '</th>' +
-          '<th class="num-col">' + t('colWeight') + '</th>' +
-          '<th>' + t('colWhy') + '</th>' +
-        '</tr></thead><tbody>';
-    res.allocations.forEach(function(a, idx) {
-      var st = a.item.stock;
-      var reasons = state.lang === 'bn' ? a.item.reasonsBn : a.item.reasonsEn;
-      html += '<tr>' +
-        '<td><span class="rank-chip">#' + locNum(idx + 1) + '</span></td>' +
-        '<td><strong>' + escHtml(st.ticker) + '</strong> · ' + escHtml(state.lang === 'bn' ? (st.nameBn || st.name) : st.name) +
-          '<span class="tbl-sub">' + tk(st.price) + ' · ' + escHtml(trSector(st.sector)) + '</span></td>' +
-        '<td>' + tierBadgeHtml(a.item.tier) + '</td>' +
-        '<td class="num-col"><strong>' + locNum(a.item.score) + '/' + locNum(100) + '</strong></td>' +
-        '<td class="num-col"><strong>' + locNum(a.shares.toLocaleString('en-IN')) + '</strong></td>' +
-        '<td class="num-col"><strong>' + tk(a.cost) + '</strong></td>' +
-        '<td class="num-col">' + locNum(a.weightPct.toFixed(1) + '%') + '</td>' +
-        '<td><ul class="alloc-reasons" style="margin:0;">' + reasons.map(function(r) { return '<li>' + escHtml(r) + '</li>'; }).join('') + '</ul></td>' +
-      '</tr>';
-    });
-    html += '</tbody></table></div>';
   }
 
-  /* Full Score Ranking Overview for transparency across all active stocks */
   if (scoredList && scoredList.length > 0) {
     var allSorted = scoredList.slice().sort(function(a, b) { return b.score - a.score; });
-    html += '<div class="all-scores-box">' +
-      '<div class="section-kicker">' + t('allScoresTitle') + '</div>' +
-      '<div class="score-list">';
+    html += '<details class="all-scores-details">' +
+      '<summary>' + t('seeAllScores', { n: locNum(allSorted.length) }) + '</summary>' +
+      '<div class="score-simple-list">';
     allSorted.forEach(function(item) {
       var st = item.stock;
-      html += '<div class="score-row-item">' +
-        '<div><strong>' + escHtml(st.ticker) + '</strong> · ' + escHtml(state.lang === 'bn' ? (st.nameBn || st.name) : st.name) +
-          ' <span class="muted">(' + tk(st.price) + ')</span></div>' +
-        '<div class="alloc-badges">' + tierBadgeHtml(item.tier) + '<span class="score-chip">' + locNum(item.score) + '/' + locNum(100) + '</span></div>' +
+      var displayName = state.lang === 'bn' ? (st.nameBn || st.name) : st.name;
+      html += '<div class="score-simple-row">' +
+        '<span><strong>' + escHtml(displayName) + '</strong> <span class="muted">(' + escHtml(st.ticker) + ' · ' + tk(st.price) + ')</span></span>' +
+        '<span>' + tierBadgeHtml(item.tier) + ' <strong class="num" style="margin-left:6px;">' + locNum(item.score) + '/' + locNum(100) + '</strong></span>' +
       '</div>';
     });
-    html += '</div></div>';
+    html += '</div></details>';
   }
 
   outEl.innerHTML = html;
@@ -2542,26 +1939,14 @@ function renderAdvisorOutput(scoredList) {
 /* =========================================================
    FILTER, VIEW & LANGUAGE SWITCHERS
    ========================================================= */
-function setFilter(filterKey, btnEl) {
-  state.activeFilter = filterKey || 'all';
-  var buttons = document.querySelectorAll('.filter-btn');
-  var matchedBtn = false;
-  for (var i = 0; i < buttons.length; i++) {
-    var isTarget = btnEl ? buttons[i] === btnEl : buttons[i].getAttribute('data-filter') === state.activeFilter;
-    if (isTarget) matchedBtn = true;
-    buttons[i].setAttribute('aria-pressed', isTarget ? 'true' : 'false');
-  }
-  if (!matchedBtn && buttons.length > 0) {
-    state.activeFilter = 'all';
-    buttons[0].setAttribute('aria-pressed', 'true');
-  }
-
+function applyCombinedFilters() {
   var rows = document.querySelectorAll('#stocks-grid [data-trend][data-sector], #stocks-table [data-trend][data-sector]');
   var visibleCards = 0;
   for (var j = 0; j < rows.length; j++) {
     var el = rows[j];
-    var match = state.activeFilter === 'all' || el.getAttribute('data-trend') === state.activeFilter || el.getAttribute('data-sector') === state.activeFilter;
-    if (match) {
+    var trendOk = state.activeFilter === 'all' || el.getAttribute('data-trend') === state.activeFilter || el.getAttribute('data-sector') === state.activeFilter;
+    var secOk = state.activeSector === 'all' || el.getAttribute('data-sector') === state.activeSector;
+    if (trendOk && secOk) {
       el.classList.remove('is-hidden');
       if (el.classList.contains('stock-card')) visibleCards++;
     } else {
@@ -2570,6 +1955,22 @@ function setFilter(filterKey, btnEl) {
   }
   var countEl = document.getElementById('stock-count');
   if (countEl) countEl.textContent = t('watchlistTitle', { n: locNum(visibleCards) });
+}
+
+function setFilter(filterKey, btnEl) {
+  state.activeFilter = filterKey || 'all';
+  var buttons = document.querySelectorAll('.filter-btn');
+  var matched = false;
+  for (var i = 0; i < buttons.length; i++) {
+    var isTarget = btnEl ? buttons[i] === btnEl : buttons[i].getAttribute('data-filter') === state.activeFilter;
+    if (isTarget) matched = true;
+    buttons[i].setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+  }
+  if (!matched && buttons.length > 0) {
+    state.activeFilter = 'all';
+    buttons[0].setAttribute('aria-pressed', 'true');
+  }
+  applyCombinedFilters();
 }
 
 function setView(mode, btnEl) {
@@ -2600,7 +2001,7 @@ function applyStaticI18n(activeCount) {
   var warnBody = document.getElementById('warn-body');
   if (hdrTitle) hdrTitle.textContent = t('hdrTitle');
   if (hdrSub) hdrSub.textContent = t('hdrSub', { n: locNum(activeCount != null ? activeCount : 6) });
-  if (warnTitle) warnTitle.innerHTML = '<span aria-hidden="true">⚠️</span> ' + t('warnTitle');
+  if (warnTitle) warnTitle.textContent = t('warnTitle');
   if (warnBody) warnBody.innerHTML = t('warnBody');
 
   var langBtns = document.querySelectorAll('.lang-btn');
@@ -2612,11 +2013,8 @@ function applyStaticI18n(activeCount) {
 function setLang(lang) {
   state.lang = lang === 'bn' ? 'bn' : 'en';
   writeStorage(STORAGE_KEYS.lang, state.lang);
-  if (rawData) {
-    render(rawData);
-  } else {
-    applyStaticI18n(6);
-  }
+  if (rawData) render(rawData);
+  else applyStaticI18n(6);
 }
 
 /* =========================================================
@@ -2627,49 +2025,48 @@ function render(d) {
   var effectiveStocks = buildEffectiveStocks(d);
   applyStaticI18n(effectiveStocks.length);
 
-  var updatedEl = document.getElementById('updated');
-  updatedEl.innerHTML = '<span class="updated-dot" aria-hidden="true"></span><span>' + t('lastUpdated', { date: escHtml(locNum(d.meta.lastUpdated)) }) + '</span>';
+  document.getElementById('updated').textContent = t('lastUpdated', { date: locNum(d.meta.lastUpdated) });
 
   var m = d.market;
   var mTrendCls = m.trend === 'Up' ? 'up' : (m.trend === 'Down' ? 'down' : 'flat');
   var html = '';
 
   html += '<div class="top-grid">';
-  html += '<section class="card" aria-label="' + t('marketAria') + '">' +
-    '<div class="market-head">' +
-      '<span class="market-title"><span aria-hidden="true">📈</span> ' + t('marketTitle', { name: escHtml(m.name || 'DSEX Index') }) + '</span>' +
-      (m.trend ? '<span class="pill ' + mTrendCls + '">' + t('marketBadge', { trend: escHtml(trTrend(m.trend, m.trendBn)) }) + '</span>' : '') +
-    '</div>' +
-    '<div class="market-index-row">' +
-      '<div class="big">' + locNum(Number(m.close).toLocaleString('en-IN')) + '</div>' +
+  html += '<section class="card" aria-label="Market Overview">' +
+    '<div class="market-top">' +
+      '<span class="market-label">' + t('marketTitle', { name: escHtml(m.name || 'DSEX Index') }) + '</span>' +
       '<span class="muted">' + t('marketClose', { date: escHtml(locNum(m.closeDate)) }) + '</span>' +
     '</div>' +
+    '<div class="market-value-row">' +
+      '<div class="big">' + locNum(Number(m.close).toLocaleString('en-IN')) + '</div>' +
+      (m.trend ? '<span class="pill ' + mTrendCls + '">' + t('marketBadge', { trend: escHtml(trTrend(m.trend, m.trendBn)) }) + '</span>' : '') +
+    '</div>' +
     '<p class="market-plain">' + escHtml(trMarketPlain(m)) + '</p>' +
-    '<div class="market-stats">' +
-      '<div class="stat-tile"><span class="stat-lbl">' + t('stat7d') + '</span><span class="stat-val ' + cls(m.week) + '">' + dirIcon(m.week) + pc(m.week) + '</span></div>' +
-      '<div class="stat-tile"><span class="stat-lbl">' + t('stat1m') + '</span><span class="stat-val ' + cls(m.month) + '">' + dirIcon(m.month) + pc(m.month) + '</span></div>' +
-      '<div class="stat-tile"><span class="stat-lbl">' + t('stat3m') + '</span><span class="stat-val ' + cls(m.quarter) + '">' + dirIcon(m.quarter) + pc(m.quarter) + '</span></div>' +
-      '<div class="stat-tile"><span class="stat-lbl">' + t('stat1y') + '</span><span class="stat-val ' + cls(m.year) + '">' + dirIcon(m.year) + pc(m.year) + '</span></div>' +
+    '<div class="market-moves">' +
+      '<div class="market-move-item"><span>' + t('stat7d') + '</span><b class="' + cls(m.week) + '">' + dirIcon(m.week) + pc(m.week) + '</b></div>' +
+      '<div class="market-move-item"><span>' + t('stat1m') + '</span><b class="' + cls(m.month) + '">' + dirIcon(m.month) + pc(m.month) + '</b></div>' +
+      '<div class="market-move-item"><span>' + t('stat3m') + '</span><b class="' + cls(m.quarter) + '">' + dirIcon(m.quarter) + pc(m.quarter) + '</b></div>' +
+      '<div class="market-move-item"><span>' + t('stat1y') + '</span><b class="' + cls(m.year) + '">' + dirIcon(m.year) + pc(m.year) + '</b></div>' +
     '</div>' +
   '</section>';
 
-  html += '<section class="card howto" aria-label="' + t('howtoTitle') + '">' +
-    '<h2><span aria-hidden="true">📖</span> ' + t('howtoTitle') + '</h2>' +
-    '<ol>' +
+  html += '<section class="card howto">' +
+    '<h2>' + t('howtoTitle') + '</h2>' +
+    '<ul>' +
       '<li>' + t('howto1') + '</li>' +
       '<li>' + t('howto2') + '</li>' +
       '<li>' + t('howto3') + '</li>' +
-      '<li>' + t('howto4') + '</li>' +
-    '</ol>' +
+    '</ul>' +
   '</section>';
   html += '</div>';
 
-  /* Collect dynamic filters */
+  /* Minimal Watchlist Toolbar: Trend Pills + Clean Sector Dropdown + Cards/List Switch */
   var sectors = [], sectorMap = {}, trends = [], trendMap = {};
   effectiveStocks.forEach(function(s) {
     if (s.trend && !trendMap[s.trend]) { trendMap[s.trend] = true; trends.push(s.trend); }
     if (s.sector && !sectorMap[s.sector]) { sectorMap[s.sector] = true; sectors.push(s.sector); }
   });
+  if (state.activeSector !== 'all' && !sectorMap[state.activeSector]) state.activeSector = 'all';
 
   html += '<div class="toolbar">' +
     '<div class="toolbar-left">' +
@@ -2680,9 +2077,12 @@ function render(d) {
     var trLabel = tr === 'Up' ? t('filterUp') : (tr === 'Down' ? t('filterDown') : t('filterSideways'));
     html += '<button type="button" class="filter-btn" data-filter="' + escHtml(tr) + '" aria-pressed="false">' + trLabel + '</button>';
   });
-  sectors.forEach(function(sec) {
-    html += '<button type="button" class="filter-btn" data-filter="' + escHtml(sec) + '" aria-pressed="false">' + escHtml(trSector(sec)) + '</button>';
-  });
+  html += '<select class="sector-select" id="sector-filter" aria-label="Sector">' +
+    '<option value="all">' + t('allSectors') + '</option>' +
+    sectors.map(function(sec) {
+      return '<option value="' + escHtml(sec) + '"' + (state.activeSector === sec ? ' selected' : '') + '>' + escHtml(trSector(sec)) + '</option>';
+    }).join('') +
+  '</select>';
   html += '</div></div>' +
     '<div class="view-switch" role="group" aria-label="Layout view">' +
       '<button type="button" class="view-btn" data-view="cards" aria-pressed="true">' + t('viewCards') + '</button>' +
@@ -2699,34 +2099,28 @@ function render(d) {
     effectiveStocks.forEach(function(s) {
       var trendCls = s.trend === 'Up' ? 'up' : (s.trend === 'Down' ? 'down' : 'flat');
       var trendIcon = s.trend === 'Up' ? '▲ ' : (s.trend === 'Down' ? '▼ ' : '● ');
-      var displayPrimaryName = state.lang === 'bn' ? (s.nameBn || s.name) : s.name;
-      var displaySecondaryName = state.lang === 'bn' ? s.name : (s.nameBn || '');
+      var displayName = state.lang === 'bn' ? (s.nameBn || s.name) : s.name;
+      var secondaryName = state.lang === 'bn' ? s.name : (s.nameBn || '');
       var displayNote = state.lang === 'bn' ? (s.noteBn || s.note) : s.note;
 
       html += '<article class="card stock-card" data-trend="' + escHtml(s.trend) + '" data-sector="' + escHtml(s.sector) + '">' +
         '<div class="stock-head">' +
           '<div class="stock-title-wrap">' +
-            '<div class="ticker-row">' +
-              '<span class="ticker-badge">' + escHtml(s.ticker) + '</span>' +
-              '<span class="sector-tag">' + escHtml(trSector(s.sector)) + '</span>' +
-              (s.isCustom ? '<span class="manual-tag">' + t('manualTag') + '</span>' : '') +
+            '<h2>' + escHtml(displayName) + '<span class="ticker-inline">' + escHtml(s.ticker) + '</span></h2>' +
+            '<div class="stock-sub">' + (secondaryName ? escHtml(secondaryName) + ' · ' : '') + escHtml(trSector(s.sector)) +
+              (s.isCustom ? ' · <span class="muted">(' + t('manualTag') + ')</span>' : '') +
             '</div>' +
-            '<h2>' + escHtml(displayPrimaryName) + '</h2>' +
-            (displaySecondaryName ? '<div class="stock-sub">' + escHtml(displaySecondaryName) + '</div>' : '') +
           '</div>' +
           '<div class="price-box">' +
             '<div class="big">' + tk(s.price) + '</div>' +
-            '<div class="day-pill ' + cls(s.dayChange) + '">' + word(s.dayChange) + ' <span class="num">' + pc(s.dayChange) + '</span> ' + t('todaySuffix') + '</div>' +
+            '<div class="day-change ' + cls(s.dayChange) + '">' + word(s.dayChange) + ' <span class="num">' + pc(s.dayChange) + '</span> ' + t('todaySuffix') + '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="key-strip">' +
-          '<div class="key-cell"><span class="key-lbl">' + t('keyTrend') + '</span><span class="key-val ' + trendCls + '">' + trendIcon + escHtml(trTrend(s.trend, s.trendBn)) + '</span></div>' +
-          '<div class="key-cell"><span class="key-lbl">' + t('key1y') + '</span><span class="key-val ' + (typeof s.year === 'number' ? cls(s.year) : '') + '">' + (typeof s.year === 'number' ? dirIcon(s.year) + pc(s.year) : '—') + '</span></div>' +
-          '<div class="key-cell"><span class="key-lbl">' + t('keySupport') + '</span><span class="key-val">' + tk(s.support != null ? s.support : s.next1m.low) + '</span></div>' +
-          '<div class="key-cell"><span class="key-lbl">' + t('keyResistance') + '</span><span class="key-val">' + tk(s.resistance != null ? s.resistance : s.next1m.high) + '</span></div>' +
+        '<div class="stock-meta-line">' +
+          '<span class="pill ' + trendCls + '">' + trendIcon + escHtml(trTrend(s.trend, s.trendBn)) + '</span>' +
+          (typeof s.year === 'number' ? '<span class="muted">' + t('yearLabel') + ' <b class="num ' + cls(s.year) + '">' + pc(s.year) + '</b></span>' : '') +
         '</div>' +
         '<div class="bars-section">' +
-          '<div class="section-kicker">' + t('priceChangeTitle') + '</div>' +
           bar(t('lbl7d'), s.week) +
           bar(t('lbl1m'), s.month) +
           bar(t('lbl3m'), s.quarter) +
@@ -2737,9 +2131,8 @@ function render(d) {
       '</article>';
 
       tableRows += '<tr data-trend="' + escHtml(s.trend) + '" data-sector="' + escHtml(s.sector) + '">' +
-        '<td><strong>' + escHtml(s.ticker) + '</strong> · ' + escHtml(displayPrimaryName) +
-          (s.isCustom ? ' <span class="manual-tag">' + t('manualTag') + '</span>' : '') +
-          '<span class="tbl-sub">' + escHtml(trSector(s.sector)) + (displaySecondaryName ? ' · ' + escHtml(displaySecondaryName) : '') + '</span></td>' +
+        '<td><strong>' + escHtml(displayName) + '</strong> <span class="muted">' + escHtml(s.ticker) + '</span>' +
+          '<span class="tbl-sub">' + escHtml(trSector(s.sector)) + (secondaryName ? ' · ' + escHtml(secondaryName) : '') + '</span></td>' +
         '<td class="num-col"><strong>' + tk(s.price) + '</strong></td>' +
         '<td class="num-col"><span class="pill ' + cls(s.dayChange) + '">' + dirIcon(s.dayChange) + pc(s.dayChange) + '</span></td>' +
         '<td><span class="pill ' + trendCls + '">' + trendIcon + escHtml(trTrend(s.trend, s.trendBn)) + '</span></td>' +
@@ -2771,19 +2164,15 @@ function render(d) {
   }
 
   /* =========================================================
-     SECTION A: WHICH STOCKS TO BUY TODAY (ALGORITHM & BUDGET)
+     SIMPLE BUY PLANNER SECTION
      ========================================================= */
   var scoredList = effectiveStocks.map(function(s) { return scoreStock(s, m); });
   var curBudget = parseNumInput(state.budgetInput);
   var presets = [10000, 25000, 50000, 100000];
 
   html += '<section class="card planner-card" id="buy-planner" aria-label="' + t('plannerTitle') + '">' +
-    '<div class="planner-head">' +
-      '<div>' +
-        '<h2><span aria-hidden="true">🎯</span> ' + t('plannerTitle') + '</h2>' +
-        '<p class="planner-sub">' + t('plannerSub') + '</p>' +
-      '</div>' +
-    '</div>' +
+    '<h2>' + t('plannerTitle') + '</h2>' +
+    '<p class="planner-sub">' + t('plannerSub') + '</p>' +
     '<div class="planner-controls">' +
       '<div>' +
         '<label class="field-lbl" for="budget-input">' + t('budgetLabel') + '</label>' +
@@ -2792,20 +2181,18 @@ function render(d) {
           '<input id="budget-input" class="budget-input" type="text" inputmode="decimal" autocomplete="off" value="' + escHtml(state.budgetInput) + '" placeholder="' + escHtml(t('budgetPlaceholder')) + '">' +
         '</div>' +
       '</div>' +
-      '<div>' +
-        '<span class="field-lbl">' + t('quickLabel') + '</span>' +
-        '<div class="preset-row">';
+      '<div class="preset-row">';
   presets.forEach(function(amt) {
     var pressed = Number.isFinite(curBudget) && Math.round(curBudget) === amt ? 'true' : 'false';
     html += '<button type="button" class="preset-btn" data-budget="' + amt + '" aria-pressed="' + pressed + '">' + tkWhole(amt) + '</button>';
   });
-  html += '</div></div></div>' +
+  html += '</div></div>' +
     '<div id="advisor-output"></div>' +
     '<p class="planner-disclaimer">' + t('plannerDisclaimer') + '</p>' +
   '</section>';
 
   /* =========================================================
-     SECTION B: MANAGE TRACKED STOCKS (ADD / REMOVE / RESTORE)
+     CUSTOMIZE YOUR STOCK LIST (ADD / REMOVE / RESTORE DEFAULT 6)
      ========================================================= */
   var activeMap = {};
   effectiveStocks.forEach(function(s) { activeMap[normalizeTicker(s.ticker)] = true; });
@@ -2816,8 +2203,8 @@ function render(d) {
   html += '<section class="card manage-card" id="manage-stocks">' +
     '<div class="manage-toggle-bar">' +
       '<div>' +
-        '<h2><span aria-hidden="true">⚙️</span> ' + t('manageTitle', { active: locNum(effectiveStocks.length) }) + '</h2>' +
-        '<p class="planner-sub">' + t('manageSub') + '</p>' +
+        '<h2>' + t('manageTitle', { active: locNum(effectiveStocks.length) }) + '</h2>' +
+        '<p class="muted" style="margin:4px 0 0;">' + t('manageSub') + '</p>' +
       '</div>' +
       '<button type="button" class="btn-secondary" id="manage-toggle-btn" aria-expanded="' + (state.manageOpen ? 'true' : 'false') + '" aria-controls="manage-panel">' +
         (state.manageOpen ? t('manageHide') : t('manageShow')) +
@@ -2832,12 +2219,9 @@ function render(d) {
 
   effectiveStocks.forEach(function(s) {
     html += '<div class="manage-item">' +
-      '<div class="manage-item-info">' +
-        '<div class="ticker-row">' +
-          '<span class="ticker-badge">' + escHtml(s.ticker) + '</span>' +
-          '<span class="' + (s.isCustom ? 'manual-tag' : 'core-tag') + '">' + (s.isCustom ? t('manualTag') : t('coreTag')) + '</span>' +
-        '</div>' +
-        '<strong>' + escHtml(state.lang === 'bn' ? (s.nameBn || s.name) : s.name) + ' <span class="muted">(' + tk(s.price) + ')</span></strong>' +
+      '<div>' +
+        '<strong>' + escHtml(state.lang === 'bn' ? (s.nameBn || s.name) : s.name) + '</strong> ' +
+        '<span class="muted">' + escHtml(s.ticker) + ' · ' + tk(s.price) + ' · ' + (s.isCustom ? t('manualTag') : t('coreTag')) + '</span>' +
       '</div>' +
       '<button type="button" class="btn-danger remove-stock-btn" data-ticker="' + escHtml(s.ticker) + '">' + t('btnRemove') + '</button>' +
     '</div>';
@@ -2850,7 +2234,7 @@ function render(d) {
   DSE_PRESETS.forEach(function(p) {
     var already = !!activeMap[p.ticker];
     html += '<button type="button" class="btn-secondary preset-stock-btn" data-preset="' + escHtml(p.ticker) + '"' + (already ? ' disabled' : '') + '>' +
-      (already ? escHtml(p.ticker) + ' ✓ ' + t('presetAdded') : '+ ' + escHtml(p.ticker) + ' (' + escHtml(trSector(p.sector)) + ')') +
+      (already ? escHtml(p.ticker) + ' (' + t('presetAdded') + ')' : '+ ' + escHtml(p.ticker)) +
     '</button>';
   });
 
@@ -2860,27 +2244,31 @@ function render(d) {
         '<div class="form-grid">' +
           '<div class="form-field"><label class="field-lbl" for="cs-ticker">' + t('fTicker') + '</label><input class="form-control" id="cs-ticker" type="text" maxlength="20" placeholder="BATBC" required></div>' +
           '<div class="form-field"><label class="field-lbl" for="cs-name">' + t('fName') + '</label><input class="form-control" id="cs-name" type="text" maxlength="60" placeholder="British American Tobacco BD" required></div>' +
-          '<div class="form-field"><label class="field-lbl" for="cs-name-bn">' + t('fNameBn') + '</label><input class="form-control" id="cs-name-bn" type="text" maxlength="60" placeholder="ব্রিটিশ আমেরিকান টোব্যাকো"></div>' +
-          '<div class="form-field"><label class="field-lbl" for="cs-sector">' + t('fSector') + '</label><select class="form-control" id="cs-sector">' +
-            Object.keys(SECTOR_BN).map(function(sec) {
-              return '<option value="' + escHtml(sec) + '">' + escHtml(trSector(sec)) + '</option>';
-            }).join('') +
-          '</select></div>' +
           '<div class="form-field"><label class="field-lbl" for="cs-price">' + t('fPrice') + '</label><input class="form-control" id="cs-price" type="text" inputmode="decimal" placeholder="376.00" required></div>' +
-          '<div class="form-field"><label class="field-lbl" for="cs-support">' + t('fSupport') + '</label><input class="form-control" id="cs-support" type="text" inputmode="decimal" placeholder="362.00"></div>' +
-          '<div class="form-field"><label class="field-lbl" for="cs-resistance">' + t('fResistance') + '</label><input class="form-control" id="cs-resistance" type="text" inputmode="decimal" placeholder="395.00"></div>' +
           '<div class="form-field"><label class="field-lbl" for="cs-trend">' + t('fTrend') + '</label><select class="form-control" id="cs-trend">' +
             '<option value="Up">' + escHtml(trTrend('Up')) + '</option>' +
             '<option value="Sideways" selected>' + escHtml(trTrend('Sideways')) + '</option>' +
             '<option value="Down">' + escHtml(trTrend('Down')) + '</option>' +
           '</select></div>' +
-          '<div class="form-field"><label class="field-lbl" for="cs-day">' + t('fDay') + '</label><input class="form-control" id="cs-day" type="text" inputmode="decimal" placeholder="0.00"></div>' +
-          '<div class="form-field"><label class="field-lbl" for="cs-week">' + t('fWeek') + '</label><input class="form-control" id="cs-week" type="text" inputmode="decimal" placeholder="0.50"></div>' +
-          '<div class="form-field"><label class="field-lbl" for="cs-month">' + t('fMonth') + '</label><input class="form-control" id="cs-month" type="text" inputmode="decimal" placeholder="2.00"></div>' +
-          '<div class="form-field"><label class="field-lbl" for="cs-quarter">' + t('fQuarter') + '</label><input class="form-control" id="cs-quarter" type="text" inputmode="decimal" placeholder="3.50"></div>' +
-          '<div class="form-field"><label class="field-lbl" for="cs-year">' + t('fYear') + '</label><input class="form-control" id="cs-year" type="text" inputmode="decimal" placeholder="10.00"></div>' +
         '</div>' +
-        '<p class="muted" style="margin:10px 0 12px;">' + t('formManualNotice') + '</p>' +
+        '<details class="optional-details"><summary>' + t('fOptionalSummary') + '</summary>' +
+          '<div class="form-grid" style="margin-top:8px;">' +
+            '<div class="form-field"><label class="field-lbl" for="cs-name-bn">' + t('fNameBn') + '</label><input class="form-control" id="cs-name-bn" type="text" maxlength="60" placeholder="ব্রিটিশ আমেরিকান টোব্যাকো"></div>' +
+            '<div class="form-field"><label class="field-lbl" for="cs-sector">' + t('fSector') + '</label><select class="form-control" id="cs-sector">' +
+              Object.keys(SECTOR_BN).map(function(sec) {
+                return '<option value="' + escHtml(sec) + '">' + escHtml(trSector(sec)) + '</option>';
+              }).join('') +
+            '</select></div>' +
+            '<div class="form-field"><label class="field-lbl" for="cs-support">' + t('fSupport') + '</label><input class="form-control" id="cs-support" type="text" inputmode="decimal" placeholder="362.00"></div>' +
+            '<div class="form-field"><label class="field-lbl" for="cs-resistance">' + t('fResistance') + '</label><input class="form-control" id="cs-resistance" type="text" inputmode="decimal" placeholder="395.00"></div>' +
+            '<div class="form-field"><label class="field-lbl" for="cs-day">' + t('fDay') + '</label><input class="form-control" id="cs-day" type="text" inputmode="decimal" placeholder="0.00"></div>' +
+            '<div class="form-field"><label class="field-lbl" for="cs-week">' + t('fWeek') + '</label><input class="form-control" id="cs-week" type="text" inputmode="decimal" placeholder="0.50"></div>' +
+            '<div class="form-field"><label class="field-lbl" for="cs-month">' + t('fMonth') + '</label><input class="form-control" id="cs-month" type="text" inputmode="decimal" placeholder="2.00"></div>' +
+            '<div class="form-field"><label class="field-lbl" for="cs-quarter">' + t('fQuarter') + '</label><input class="form-control" id="cs-quarter" type="text" inputmode="decimal" placeholder="3.50"></div>' +
+            '<div class="form-field"><label class="field-lbl" for="cs-year">' + t('fYear') + '</label><input class="form-control" id="cs-year" type="text" inputmode="decimal" placeholder="10.00"></div>' +
+          '</div>' +
+        '</details>' +
+        '<p class="muted" style="margin:8px 0 12px;">' + t('formManualNotice') + '</p>' +
         '<button type="submit" class="btn-primary">' + t('fAddBtn') + '</button>' +
         '<div id="custom-form-msg">' + (state.formFeedback ? '<div class="form-msg ' + state.formFeedback.type + '">' + escHtml(state.formFeedback.text) + '</div>' : '') + '</div>' +
       '</form>' +
@@ -2889,11 +2277,18 @@ function render(d) {
 
   document.getElementById('app').innerHTML = html;
 
-  /* Bind Watchlist filters & desktop view toggle */
   var filterBtns = document.querySelectorAll('#app .filter-btn');
   for (var i = 0; i < filterBtns.length; i++) {
     filterBtns[i].addEventListener('click', function() {
       setFilter(this.getAttribute('data-filter'), this);
+    });
+  }
+
+  var sectorSel = document.getElementById('sector-filter');
+  if (sectorSel) {
+    sectorSel.addEventListener('change', function() {
+      state.activeSector = this.value || 'all';
+      applyCombinedFilters();
     });
   }
 
@@ -2904,11 +2299,8 @@ function render(d) {
     });
   }
 
-  /* Restore preserved filter & desktop view state */
   setFilter(state.activeFilter);
   setView(state.activeView);
-
-  /* Render initial Buy Advisor allocation & bind live budget input (updates #advisor-output only) */
   renderAdvisorOutput(scoredList);
 
   var budgetEl = document.getElementById('budget-input');
@@ -2940,7 +2332,6 @@ function render(d) {
     });
   }
 
-  /* Bind Manage Tracked Stocks controls */
   var manageToggleBtn = document.getElementById('manage-toggle-btn');
   if (manageToggleBtn) {
     manageToggleBtn.addEventListener('click', function() {
@@ -3031,13 +2422,11 @@ function render(d) {
         document.getElementById('custom-form-msg').innerHTML = '<div class="form-msg err">' + escHtml(state.formFeedback.text) + '</div>';
         return;
       }
-
       if (activeMap[ticker]) {
         state.formFeedback = { type: 'err', text: t('errDuplicate', { ticker: ticker }) };
         document.getElementById('custom-form-msg').innerHTML = '<div class="form-msg err">' + escHtml(state.formFeedback.text) + '</div>';
         return;
       }
-
       var isRemovedCore = (rawData && rawData.stocks || []).some(function(ds) { return normalizeTicker(ds.ticker) === ticker; });
       if (isRemovedCore) {
         state.formFeedback = { type: 'err', text: t('errIsRemovedDefault', { ticker: ticker }) };
@@ -3094,7 +2483,6 @@ function loadData() {
     });
 }
 
-/* Init Language Controls & Boot */
 loadSavedState();
 applyStaticI18n(6);
 (function initHeaderLangToggle() {
