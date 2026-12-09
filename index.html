@@ -7,12 +7,12 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Bengali", sans-serif; font-size: 19px; line-height: 1.55; color: #1a1a1a; background: #f4f6f8; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 48px; }
-  header { background: #0b3d2e; color: #fff; border-radius: 16px; padding: 22px 20px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 16px 48px; }
+  header { background: #0b3d2e; color: #fff; border-radius: 16px; padding: 24px 22px; }
   header h1 { margin: 0; font-size: 30px; line-height: 1.25; }
   header p { margin: 8px 0 0; font-size: 18px; color: #d7efe4; }
-  .updated { margin-top: 12px; display: inline-block; background: #ffffff22; border: 1px solid #ffffff55; border-radius: 999px; padding: 6px 14px; font-size: 17px; }
-  .card { background: #fff; border-radius: 16px; padding: 20px; margin-top: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .updated { margin-top: 14px; display: inline-block; background: #ffffff22; border: 1px solid #ffffff55; border-radius: 999px; padding: 6px 14px; font-size: 17px; }
+  .card { background: #fff; border: 1px solid #e3e8eb; border-radius: 16px; padding: 20px; margin-top: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
   .card h2 { margin: 0 0 6px; font-size: 23px; }
   .muted { color: #555; font-size: 17px; }
   .big { font-size: 34px; font-weight: 800; line-height: 1.2; }
@@ -41,11 +41,27 @@
   .howto li { margin-top: 6px; }
   footer { margin-top: 20px; color: #666; font-size: 16px; text-align: center; }
   .loading { text-align: center; padding: 40px 0; font-size: 20px; color: #555; }
+
+  /* Layout: one column on phones, two columns on tablets and desktops */
+  .top-grid, .stocks { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+  .top-grid .card, .stocks .card { margin-top: 0; }
+  @media (min-width: 900px) {
+    .wrap { padding: 24px 24px 56px; }
+    header { padding: 28px 28px; }
+    header h1 { font-size: 34px; }
+    .top-grid { grid-template-columns: 1fr 1fr; }
+    .stocks { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Small phones */
   @media (max-width: 560px) {
     body { font-size: 18px; }
     header h1 { font-size: 26px; }
+    .wrap { padding: 12px 12px 40px; }
+    .card { padding: 16px; }
     .bar-row .lbl { width: 76px; }
     .bar-val { width: 70px; }
+    .big { font-size: 30px; }
   }
 </style>
 </head>
@@ -86,6 +102,7 @@ function render(d) {
   var m = d.market;
   var html = '';
 
+  html += '<div class="top-grid">';
   html += '<div class="card"><h2>📈 The whole market — পুরো বাজার</h2>' +
     '<div class="big">DSEX: ' + m.close.toLocaleString('en-IN') + '</div>' +
     '<p style="margin:6px 0;">' + m.plain + '</p>' +
@@ -96,8 +113,9 @@ function render(d) {
     '<li>The bars show how much the price changed in the <b>last 7 days, 1 month and 3 months</b>.</li>' +
     '<li>“Next 1 month” and “Next 3 months” show where the price <b>may</b> go — low, usual and high.</li>' +
     '<li>সবুজ মানে দাম বেড়েছে, লাল মানে কমেছে। বারগুলো গত ৭ দিন, ১ মাস ও ৩ মাসের পরিবর্তন দেখায়।</li>' +
-    '</ol></div>';
+    '</ol></div></div>';
 
+  html += '<div class="stocks">';
   d.stocks.forEach(function(s) {
     html += '<div class="card"><div class="stock-head"><h2>' + s.name + ' <span class="muted">(' + s.ticker + ')</span><br><span style="font-size:19px;font-weight:400;">' + s.nameBn + ' · ' + s.sector + '</span></h2>' +
       '<div style="text-align:right;"><div class="big">' + tk(s.price) + '</div>' +
@@ -108,6 +126,7 @@ function render(d) {
       '<div class="range"><b>Next 3 months — আগামী ৩ মাস:</b><br>Low / কম: ' + tk(s.next3m.low) + ' &nbsp;·&nbsp; Usual / সাধারণ: ' + tk(s.next3m.usual) + ' &nbsp;·&nbsp; High / বেশি: ' + tk(s.next3m.high) + '</div>' +
       '<p class="note">' + s.note + '<br><span class="muted">' + s.noteBn + '</span></p></div>';
   });
+  html += '</div>';
 
   document.getElementById('app').innerHTML = html;
   document.getElementById('footer').textContent = 'Data: Dhaka Stock Exchange prices via AnalystBro. ' + d.meta.note;
