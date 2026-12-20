@@ -1,52 +1,52 @@
 {
   "market": {
-    "close": 5650.52,
-    "closeDate": "17 Dec 2026",
-    "month": 2.72,
+    "close": 5615.06,
+    "closeDate": "20 Dec 2026",
+    "month": 1.99,
     "name": "DSEX Index",
-    "plain": "The market fell today after the Victory Day holiday, but is still up over the week and month. The overall trend is sideways.",
-    "quarter": 2.14,
+    "plain": "The market fell today, and is slightly down over the week, but still up over the month. The overall trend is sideways.",
+    "quarter": 0.41,
     "trend": "Sideways",
-    "week": 0.58,
-    "year": 13.49
+    "week": -0.23,
+    "year": 14.25
   },
   "meta": {
-    "lastUpdated": "17 Dec 2026",
+    "lastUpdated": "20 Dec 2026",
     "note": "Prices are the closing prices from the Dhaka Stock Exchange. Updated every trading day after the market closes (about 5:30 PM).",
     "title": "DSE Stock Watch"
   },
   "stocks": [
     {
-      "dayChange": -1.32,
-      "month": 1.5,
+      "dayChange": 0.3,
+      "month": 1.65,
       "name": "BRAC Bank",
       "nameBn": "ব্র্যাক ব্যাংক",
       "next1m": {
-        "high": 68.9,
+        "high": 72.3,
         "low": 64.5,
-        "usual": 66.7
+        "usual": 68.4
       },
       "next3m": {
-        "high": 72.07,
+        "high": 72.04,
         "low": 61.53,
-        "usual": 66.8
+        "usual": 66.79
       },
-      "note": "Fell today and the trend turned sideways. The price is between ৳64.50 and ৳68.90.",
-      "noteBn": "আজ দাম কমেছে এবং ধারা পাশাপাশি চলার দিকে ঘুরেছে। দাম ৳৬৪.৫০ থেকে ৳৬৮.৯০ এর মধ্যে আছে।",
-      "price": 67.5,
-      "quarter": 5.63,
-      "resistance": 68.9,
+      "note": "Rose a little today and the trend turned up. The price is between ৳64.50 and ৳72.30.",
+      "noteBn": "আজ দাম একটু বেড়েছে এবং ধারা উপরের দিকে ঘুরেছে। দাম ৳৬৪.৫০ থেকে ৳৭২.৩০ এর মধ্যে আছে।",
+      "price": 67.7,
+      "quarter": 5.78,
+      "resistance": 72.3,
       "sector": "Bank",
       "support": 64.5,
       "ticker": "BRACBANK",
-      "trend": "Sideways",
-      "trendBn": "পাশাপাশি চলছে",
-      "week": 0.15,
-      "year": 20.63
+      "trend": "Up",
+      "trendBn": "উপরে উঠছে",
+      "week": 0.3,
+      "year": 21.17
     },
     {
-      "dayChange": -0.72,
-      "month": -4.03,
+      "dayChange": -0.15,
+      "month": -4.04,
       "name": "Beximco Pharma",
       "nameBn": "বেক্সিমকো ফার্মা",
       "next1m": {
@@ -57,52 +57,52 @@
       "next3m": {
         "high": 150.39,
         "low": 122.94,
-        "usual": 136.66
+        "usual": 136.67
       },
-      "note": "Fell again today and is moving sideways. Strong over the year, weak over the last month and 3 months.",
-      "noteBn": "আজ আবার দাম কমেছে এবং পাশাপাশি চলছে। এক বছরে শক্তিশালী, কিন্তু গত এক মাস ও ৩ মাসে দুর্বল।",
-      "price": 137.8,
-      "quarter": -3.45,
+      "note": "Almost flat today and still moving sideways. Strong over the year, weak over the last month and 3 months.",
+      "noteBn": "আজ দাম প্রায় একই আছে এবং এখনো পাশাপাশি চলছে। এক বছরে শক্তিশালী, কিন্তু গত এক মাস ও ৩ মাসে দুর্বল।",
+      "price": 137.6,
+      "quarter": -2.61,
       "resistance": 141.96,
       "sector": "Pharmaceuticals",
       "support": 134.09,
       "ticker": "BXPHARMA",
       "trend": "Sideways",
       "trendBn": "পাশাপাশি চলছে",
-      "week": -1.92,
-      "year": 35.87
+      "week": -0.86,
+      "year": 34.19
     },
     {
-      "dayChange": -0.39,
-      "month": 4.45,
+      "dayChange": 0.39,
+      "month": 4.86,
       "name": "Jamuna Bank",
       "nameBn": "যমুনা ব্যাংক",
       "next1m": {
         "high": 27.1,
-        "low": 25.1,
-        "usual": 26.1
+        "low": 25.3,
+        "usual": 26.2
       },
       "next3m": {
-        "high": 30.74,
-        "low": 24.24,
-        "usual": 27.49
+        "high": 30.78,
+        "low": 24.26,
+        "usual": 27.52
       },
-      "note": "Fell a little today, but still the strongest trend. Up about 10% in 3 months, near its highest price of the year.",
-      "noteBn": "আজ দাম একটু কমেছে, তবে ধারা এখনো সবচেয়ে শক্তিশালী। ৩ মাসে প্রায় ১০% উপরে, বছরের সর্বোচ্চের কাছাকাছি।",
-      "price": 25.8,
-      "quarter": 9.79,
+      "note": "Rose a little today and still has the strongest trend. Up about 12% in 3 months, near its highest price of the year.",
+      "noteBn": "আজ দাম একটু বেড়েছে এবং ধারা এখনো সবচেয়ে শক্তিশালী। ৩ মাসে প্রায় ১২% উপরে, বছরের সর্বোচ্চের কাছাকাছি।",
+      "price": 25.9,
+      "quarter": 12.12,
       "resistance": 27.1,
       "sector": "Bank",
-      "support": 25.1,
+      "support": 25.3,
       "ticker": "JAMUNABANK",
       "trend": "Up",
       "trendBn": "উপরে উঠছে",
-      "week": 0.78,
-      "year": 37.7
+      "week": 1.57,
+      "year": 38.9
     },
     {
-      "dayChange": 0.26,
-      "month": 2.82,
+      "dayChange": -0.64,
+      "month": 2.21,
       "name": "Grameenphone",
       "nameBn": "গ্রামীণফোন",
       "next1m": {
@@ -111,78 +111,78 @@
         "usual": 233.85
       },
       "next3m": {
-        "high": 254.42,
+        "high": 254.36,
         "low": 221.9,
-        "usual": 238.16
+        "usual": 238.13
       },
-      "note": "Rose a little today — the only riser of the six. Down over the year, but near its lowest price. Pays a good dividend.",
-      "noteBn": "আজ দাম একটু বেড়েছে — ছয়টির মধ্যে একমাত্র ঊর্ধ্বমুখী। এক বছরে দাম কমেছে, তবে এখন বছরের সর্বনিম্নের কাছাকাছি। ভালো লভ্যাংশ দেয়।",
-      "price": 233.2,
-      "quarter": -2.87,
+      "note": "Fell today, the biggest fall of the six. Down over the year, but near its lowest price. Pays a good dividend.",
+      "noteBn": "আজ দাম কমেছে, ছয়টির মধ্যে সবচেয়ে বেশি। এক বছরে দাম কমেছে, তবে এখন বছরের সর্বনিম্নের কাছাকাছি। ভালো লভ্যাংশ দেয়।",
+      "price": 231.7,
+      "quarter": -4.37,
       "resistance": 242.5,
       "sector": "Telecommunication",
       "support": 225.2,
       "ticker": "GP",
       "trend": "Sideways",
       "trendBn": "পাশাপাশি চলছে",
-      "week": 0.47,
-      "year": -13.36
+      "week": -0.43,
+      "year": -13.45
     },
     {
-      "dayChange": -0.14,
-      "month": 0.76,
+      "dayChange": -0.33,
+      "month": 0.72,
       "name": "Square Pharma",
       "nameBn": "স্কয়ার ফার্মা",
       "next1m": {
         "high": 218.18,
-        "low": 205.19,
-        "usual": 211.69
+        "low": 204.63,
+        "usual": 211.41
       },
       "next3m": {
         "high": 238.03,
-        "low": 202.61,
-        "usual": 220.32
+        "low": 202.68,
+        "usual": 220.36
       },
-      "note": "Going up steadily, almost flat today. Near its highest price of the year.",
-      "noteBn": "দাম ধীরে ধীরে উপরে উঠছে, আজ প্রায় একই আছে। বছরের সর্বোচ্চ দামের কাছাকাছি।",
-      "price": 211.9,
-      "quarter": 5.3,
+      "note": "Going up steadily, fell a little today. Near its highest price of the year.",
+      "noteBn": "দাম ধীরে ধীরে উপরে উঠছে, আজ একটু কমেছে। বছরের সর্বোচ্চ দামের কাছাকাছি।",
+      "price": 211.2,
+      "quarter": 5.0,
       "resistance": 218.18,
       "sector": "Pharmaceuticals",
-      "support": 205.19,
+      "support": 204.63,
       "ticker": "SQURPHARMA",
       "trend": "Up",
       "trendBn": "উপরে উঠছে",
-      "week": -0.66,
-      "year": 11.11
+      "week": -0.47,
+      "year": 11.08
     },
     {
-      "dayChange": -1.38,
-      "month": 1.63,
+      "dayChange": -0.6,
+      "month": 1.84,
       "name": "LafargeHolcim",
       "nameBn": "লাফার্জহোলসিম",
       "next1m": {
         "high": 51.41,
-        "low": 48.96,
-        "usual": 50.19
+        "low": 48.0,
+        "usual": 49.71
       },
       "next3m": {
         "high": 59.6,
         "low": 44.8,
         "usual": 52.2
       },
-      "note": "Fell the most today, and company profit is down 21% this year. Be careful with this one.",
-      "noteBn": "আজ দাম সবচেয়ে বেশি কমেছে, আর কোম্পানির লাভ এই বছর ২১% কমেছে। এটি নিয়ে সাবধান থাকুন।",
-      "price": 50.0,
-      "quarter": 0.31,
+      "note": "Fell today, and company profit is down 21% this year. Be careful with this one.",
+      "noteBn": "আজ দাম কমেছে, আর কোম্পানির লাভ এই বছর ২১% কমেছে। এটি নিয়ে সাবধান থাকুন।",
+      "price": 49.7,
+      "quarter": -3.33,
       "resistance": 51.41,
       "sector": "Cement",
-      "support": 48.96,
+      "support": 48.0,
       "ticker": "LHB",
       "trend": "Sideways",
       "trendBn": "পাশাপাশি চলছে",
-      "week": 0.0,
-      "year": 7.43
+      "week": -1.0,
+      "year": 8.53
     }
   ]
 }
